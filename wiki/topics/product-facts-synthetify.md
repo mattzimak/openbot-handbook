@@ -40,6 +40,8 @@ Supported engines: Codex, Claude Code, Grok CLI, OpenCode, Gemini (Antigravity C
 ## Surfaces
 
 - Desktop: macOS 13 or later, Windows 10 or later (x64), Linux AppImage (x64, arm64); Ubuntu 23.10 and later need an AppArmor profile (`README.md:44-75`).
+- macOS builds ship for both Apple silicon (`-arm64.dmg`) and Intel (`-x64.dmg`); the optional Host package is Apple silicon only in 0.87.0 (`OpenBot-Host-0.87.0-arm64.pkg`). Each release carries `SHA256SUMS-*.txt` and a Sigstore bundle per platform (`*-macos-x64.sigstore.json` and others) holding SLSA provenance from `.github/workflows/release.yml` at the release tag; `gh attestation verify <file> -R nightly-labs/openbot --bundle <bundle>` checks it (release assets of v0.87.0, verified 2026-12-09).
+- The Mac app is signed **"Developer ID Application: Akudama GmbH (ZTRDTUL87R)"** and notarized, not under the Synthetify Labs name used on Windows and in the app stores. The repo pins that Apple team (`docs/RELEASING.md:43`, `scripts/host-installation.ts:4`), so this name is the expected one. How Akudama GmbH relates to Synthetify Labs is not stated in the repo [VERIFY].
 - iPhone app (with CarPlay and an Apple Watch relay) and Android app, paired by QR code; a browser client at openbot.run/app (`README.md:403`, `README.md:493-498`).
 - Chat apps: Slack, Discord, Telegram and WhatsApp. WhatsApp moved to the official WhatsApp agent in 0.86.1; the earlier linked-device mode is legacy (`docs/messaging.md`; release notes).
 - Mail: a generic IMAP and SMTP client (`docs/architecture/email.md`). A terminal pane since 0.82.0.

@@ -66,7 +66,7 @@ The local state is `openbot.db` and the `~/OpenBot` folder; a copy of both is th
 ## Windows
 
 - Windows Security blocked unsigned helper binaries (`pi.exe`, `sherpa-onnx.node`, issues #12235, #25268, closed); Kaspersky flagged PowerShell temp scripts as a Trojan (#26105, open).
-- Independent guides advise a separate Windows user or a spare PC, because sandboxing is weaker there, and checking the installer's publisher, "SYNTHETIFY LABS" (husham.com guide; @rctechmotion).
+- Independent guides advise a separate Windows user or a spare PC, because sandboxing is weaker there, and checking the installer's publisher, "SYNTHETIFY LABS" (husham.com guide; @rctechmotion). On macOS the expected signer is a different name, "Akudama GmbH" (Apple team ZTRDTUL87R), which the repo pins ([Product facts](product-facts-synthetify.md)).
 
 ## Recent security fixes
 
