@@ -1,19 +1,4 @@
 {
- "0876c9c2": {
-  "archived": false,
-  "final_url": "https://github.com/CopilotKit/OpenBot",
-  "full_name": "CopilotKit/OpenBot",
-  "gh_description": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.",
-  "homepage": "https://open.bot",
-  "http_status": 200,
-  "last_checked": "2026-12-09",
-  "license": "MIT",
-  "oembed_title": "",
-  "pushed_at": "2026-12-09",
-  "stars": 14929,
-  "status": "ok",
-  "url": "https://github.com/CopilotKit/OpenBot"
- },
  "10ac5f75": {
   "archived": false,
   "final_url": "https://www.youtube.com/watch?v=b6MupOJsXfI",
@@ -28,21 +13,6 @@
   "stars": null,
   "status": "ok",
   "url": "https://www.youtube.com/watch?v=b6MupOJsXfI"
- },
- "3348830e": {
-  "archived": false,
-  "final_url": "https://www.youtube.com/watch?v=ZC9pkl1WB1E",
-  "full_name": "",
-  "gh_description": "",
-  "http_status": 200,
-  "last_checked": "2026-12-09",
-  "license": "",
-  "oembed_author": "Tengency AI | 10x Your Agentic Output",
-  "oembed_title": "I Tested a Free Grok Bot Alternative (OpenBot)",
-  "pushed_at": "",
-  "stars": null,
-  "status": "ok",
-  "url": "https://www.youtube.com/watch?v=ZC9pkl1WB1E"
  },
  "35abceb5": {
   "archived": false,
@@ -103,21 +73,6 @@
   "stars": null,
   "status": "ok",
   "url": "https://www.youtube.com/watch?v=Am2TCXvivJA"
- },
- "4eda633a": {
-  "archived": false,
-  "final_url": "https://www.youtube.com/watch?v=fDAEOFllIMM",
-  "full_name": "",
-  "gh_description": "",
-  "http_status": 200,
-  "last_checked": "2026-12-09",
-  "license": "",
-  "oembed_author": "CopilotKit",
-  "oembed_title": "OpenBot: Build Your Own Open-Source AI Coworker (Webinar)",
-  "pushed_at": "",
-  "stars": null,
-  "status": "ok",
-  "url": "https://www.youtube.com/watch?v=fDAEOFllIMM"
  },
  "50b78668": {
   "archived": false,
@@ -194,36 +149,6 @@
   "status": "ok",
   "url": "https://www.youtube.com/watch?v=8iX0AcScOFM"
  },
- "6e4ed9c8": {
-  "archived": false,
-  "final_url": "https://www.youtube.com/watch?v=op1yPLtytCU",
-  "full_name": "",
-  "gh_description": "",
-  "http_status": 200,
-  "last_checked": "2026-12-09",
-  "license": "",
-  "oembed_author": "AwesomeFOSS",
-  "oembed_title": "OpenBot: Free, Self-Hosted Grok Bot - Built in 6 Days",
-  "pushed_at": "",
-  "stars": null,
-  "status": "ok",
-  "url": "https://www.youtube.com/watch?v=op1yPLtytCU"
- },
- "74375b3e": {
-  "archived": false,
-  "final_url": "https://www.youtube.com/watch?v=OPjJfan3Kkc",
-  "full_name": "",
-  "gh_description": "",
-  "http_status": 200,
-  "last_checked": "2026-12-09",
-  "license": "",
-  "oembed_author": "Tengency AI | 10x Your Agentic Output",
-  "oembed_title": "Grok Bot Cut Its Limits, So I Tried FREE OpenBot on DeepSeek",
-  "pushed_at": "",
-  "stars": null,
-  "status": "ok",
-  "url": "https://www.youtube.com/watch?v=OPjJfan3Kkc"
- },
  "7e7a34bb": {
   "archived": false,
   "final_url": "https://www.youtube.com/watch?v=EsZ79kCP5kA",
@@ -285,22 +210,6 @@
   "status": "ok",
   "url": "https://www.youtube.com/watch?v=-wd59FQc5sA"
  },
- "aeea4e15": {
-  "archived": false,
-  "final_url": "https://open.bot",
-  "full_name": "",
-  "gh_description": "",
-  "http_status": 200,
-  "last_checked": "2026-12-09",
-  "license": "",
-  "oembed_title": "",
-  "page_description": "Work with AI coworkers on your laptop or deploy OpenBot across your company with built-in permissions and approvals. Bring your own agents, models, and tools.",
-  "page_title": "OpenBot: AI coworkers, ready for the enterprise. By CopilotKit.",
-  "pushed_at": "",
-  "stars": null,
-  "status": "ok",
-  "url": "https://open.bot"
- },
  "c15cc1c7": {
   "archived": false,
   "final_url": "https://www.youtube.com/watch?v=a-rVP3m5SDc",
@@ -315,50 +224,5 @@
   "stars": null,
   "status": "ok",
   "url": "https://www.youtube.com/watch?v=a-rVP3m5SDc"
- },
- "e3710079": {
-  "archived": false,
-  "final_url": "https://www.youtube.com/watch?v=8kuDo2_vHTc",
-  "full_name": "",
-  "gh_description": "",
-  "http_status": 200,
-  "last_checked": "2026-12-09",
-  "license": "",
-  "oembed_author": "CopilotKit",
-  "oembed_title": "Lead AI Coworkers With OpenBot: Live Demo by Sofía Sánchez-Zárate",
-  "pushed_at": "",
-  "stars": null,
-  "status": "ok",
-  "url": "https://www.youtube.com/watch?v=8kuDo2_vHTc"
- },
- "e6a93e92": {
-  "archived": false,
-  "final_url": "https://www.youtube.com/watch?v=9oQyOHJOmcM",
-  "full_name": "",
-  "gh_description": "",
-  "http_status": 200,
-  "last_checked": "2026-12-09",
-  "license": "",
-  "oembed_author": "Flyke",
-  "oembed_title": "I Tried Even More Free Grok Bot Alternatives",
-  "pushed_at": "",
-  "stars": null,
-  "status": "ok",
-  "url": "https://www.youtube.com/watch?v=9oQyOHJOmcM"
- },
- "faea31e0": {
-  "archived": false,
-  "final_url": "https://www.youtube.com/watch?v=qBlvJ2JEd74",
-  "full_name": "",
-  "gh_description": "",
-  "http_status": 200,
-  "last_checked": "2026-12-09",
-  "license": "",
-  "oembed_author": "Universe of AI",
-  "oembed_title": "Grok Bot, But FREE and Open Source? (Open.bot)",
-  "pushed_at": "",
-  "stars": null,
-  "status": "ok",
-  "url": "https://www.youtube.com/watch?v=qBlvJ2JEd74"
  }
 }

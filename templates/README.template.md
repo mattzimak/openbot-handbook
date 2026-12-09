@@ -4,11 +4,11 @@
 
 {{header_line}}
 
-One founder's handbook for Synthetify OpenBot (openbot.run), a desktop app that runs the coding-agent tools you already have (Claude Code, Codex, Grok CLI and others) as a team of persistent agents on your own machine or server: a self-hosted alternative to Grok Bot. CopilotKit OpenBot (open.bot), an unrelated product with the same name, is covered for comparison. This page holds the best practices by topic, the [wiki](wiki/README.md) with the evidence behind each one, and the videos worth your time.
+One founder's handbook for Synthetify OpenBot (openbot.run), a desktop app that runs the coding-agent tools you already have (Claude Code, Codex, Grok CLI and others) as a team of persistent agents on your own machine or server: a self-hosted alternative to Grok Bot. Other projects share the name; this handbook covers openbot.run only. This page holds the best practices by topic, the [wiki](wiki/README.md) with the evidence behind each one, and the videos worth your time.
 
-The practices were judged against both codebases and their release notes (Synthetify OpenBot 0.87.0, CopilotKit OpenBot 1.2.13), a live Azure OpenAI test, 20 videos checked against their captions, 66 Reddit threads, Instagram and X posts and independent reviews, all read on 8 and 9 December 2026. Where the evidence is a single report, the wiki marks it unverified. Suggest a link or a correction by opening an issue (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+The practices were judged against the codebase and its release notes (0.87.0), a live Azure OpenAI test, 13 videos checked against their captions, 57 Reddit threads, Instagram and X posts and independent reviews, all read on 8 and 9 December 2026. Where the evidence is a single report, the wiki marks it unverified. Suggest a link or a correction by opening an issue (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
-This handbook is unofficial and not affiliated with Synthetify Labs or CopilotKit. Sibling handbooks: [Grok Bot handbook](https://github.com/mattzimak/grokbot-handbook), [Claude Code handbook](https://github.com/mattzimak/claude-code-handbook).
+This handbook is unofficial and not affiliated with Synthetify Labs. Sibling handbooks: [Grok Bot handbook](https://github.com/mattzimak/grokbot-handbook), [Claude Code handbook](https://github.com/mattzimak/claude-code-handbook).
 
 ## Contents
 
@@ -23,12 +23,12 @@ The short version. Each line links to the wiki section with the sources; the num
 
 ### Which OpenBot
 
-- Two unrelated products share the name, and search engines and assistants mix them up. openbot.run is Synthetify OpenBot (a desktop app driving your own coding agents, PolyForm Noncommercial); open.bot is CopilotKit OpenBot (a governed agent workspace in containers). ([Which OpenBot](wiki/topics/which-openbot.md))
-- Synthetify fits one person who already pays for coding-agent plans or holds model keys and can keep a computer on. CopilotKit fits an organisation that needs approvals and audit by policy and has an engineer to run it. ([Wiki home](wiki/README.md))
+- Several unrelated projects are called OpenBot, and search engines, assistants and Reddit users mix them up. This handbook covers openbot.run (github.com/nightly-labs/openbot, PolyForm Noncommercial), a desktop app driving your own coding agents. ([Which OpenBot](wiki/topics/which-openbot.md))
+- It fits one person who already pays for coding-agent plans or holds model keys and can keep a computer on. ([Wiki home](wiki/README.md))
 
 ### Installing
 
-- Name the product before installing anything. On a Mac the two must not share one user account: CopilotKit's installer wrote into Synthetify's folder of the same name. ([Rule 1](wiki/topics/best-practices.md#installing))
+- Name the product before installing anything: download only from openbot.run or the GitHub Releases page, and use a guide only when it names this product. ([Rule 1](wiki/topics/best-practices.md#installing))
 - Check the download: checksum and build attestation on Linux, publisher and SHA-256 on Windows. Never start the app with `--no-sandbox`. ([Rule 2](wiki/topics/best-practices.md#installing))
 - Settle the licence before the first work task. Personal use is free; any work use, client work included, needs a seat since 1 December 2026, and agents are not seats. ([Licence](wiki/topics/product-facts-synthetify.md#licence))
 
@@ -42,7 +42,7 @@ The short version. Each line links to the wiki section with the sources; the num
 
 - A new agent starts at Full access with auto-approve and Computer Use on, and loads more than 200 tools. Set its access and trim its tools before its first task. ([Rule 8](wiki/topics/best-practices.md#access-and-approvals))
 - Test an access level on the agent itself. "Ask first" did not ask for Codex and OpenCode agents until late November 2026. ([Rule 9](wiki/topics/best-practices.md#access-and-approvals), [Access levels](wiki/topics/security-and-governance.md#access-levels))
-- Sending, publishing, paying and personal data wait for a person; skill learning stays on Ask first. ([Rules 10-11](wiki/topics/best-practices.md#access-and-approvals))
+- Sending, publishing, paying and personal data wait for a person: read and draft rights first, send rights later or never. Skill learning stays on Ask first. ([Rules 10-11](wiki/topics/best-practices.md#access-and-approvals))
 - Hard limits live in what the host lacks (no production keys, branch-only repository keys), not in instructions. The vendor's hosted pages and paid Credits are outbound paths too. ([Rule 12](wiki/topics/best-practices.md#access-and-approvals), [Data paths](wiki/topics/security-and-governance.md#data-paths-reported-by-users))
 
 ### Models and accounts
@@ -50,7 +50,7 @@ The short version. Each line links to the wiki section with the sources; the num
 - A plan login only for agents its owner alone uses. Agents that serve other people or run unattended go on an API key or a cloud endpoint. Never paste a Claude `setup-token` into a third-party app. ([Rule 13](wiki/topics/best-practices.md#models-and-accounts), [Choosing a route](wiki/topics/models-and-subscriptions.md#choosing-a-route-per-bot))
 - Codex is a harness, not a route: Codex on an API or Azure key may run unattended; Codex on a ChatGPT login may not run as a hosted or commercial service. ([Choosing a route](wiki/topics/models-and-subscriptions.md#choosing-a-route-per-bot))
 - Tier the models: a strong model plans and judges, cheap or local models do routine work with checked output, and every agent has backup models of similar strength. ([Rules 14-15](wiki/topics/best-practices.md#models-and-accounts))
-- Azure OpenAI works through the `/openai/v1` alias host, which makes Synthetify use the Responses API that reasoning models need when tools are on. ([Rule 16](wiki/topics/best-practices.md#models-and-accounts), [Azure OpenAI](wiki/topics/models-and-subscriptions.md#azure-openai))
+- Azure OpenAI works through the `/openai/v1` alias host, which makes OpenBot use the Responses API that reasoning models need when tools are on. ([Rule 16](wiki/topics/best-practices.md#models-and-accounts), [Azure OpenAI](wiki/topics/models-and-subscriptions.md#azure-openai))
 - The Usage page is an estimate at API prices; the bill is the provider's. No business data through keyless free gateways. ([Rules 17-18](wiki/topics/best-practices.md#models-and-accounts))
 
 ### Roster and handoffs
@@ -63,22 +63,23 @@ The short version. Each line links to the wiki section with the sources; the num
 
 - Routines are best effort: the scheduler has stopped firing and runs have lost work. Each run writes a dated record, and an automation tool outside OpenBot alerts a person when one is missing. ([Rule 23](wiki/topics/best-practices.md#routines-and-reliability))
 - Check the output, not the agent's summary, and after a lost connection look for actions done twice. ([Rule 24](wiki/topics/best-practices.md#routines-and-reliability))
-- Back up `openbot.db` and `~/OpenBot` every day, and watch the host's memory as the team grows. ([Rules 25-26](wiki/topics/best-practices.md#routines-and-reliability))
+- Back up `openbot.db` and `~/OpenBot` every day, and watch the host's memory and disk as the team grows. ([Rules 25-26](wiki/topics/best-practices.md#routines-and-reliability))
 
-### CopilotKit OpenBot
+### Browser work
 
-- Keep its approvals on and press "Always allow" only for reads. Agents brought over AG-UI get the narrowest credentials, the provider key stays out of the Bot containers, and unwanted telemetry is switched off. Its own Claude plan sign-in is not used. ([Rule 27](wiki/topics/best-practices.md#copilotkit-openbot), [Models and subscriptions](wiki/topics/models-and-subscriptions.md#claude))
+- Browser traffic leaves from an address you control: sites block server addresses, and agent logins have cost users ad and social accounts. Bots are not queued for the browser, so browser tasks are scheduled apart. ([Rule 27](wiki/topics/best-practices.md#browser-work))
 
 ### OpenBot or Grok Bot
 
-- On a computer that is always on, with plans you already pay for, Synthetify OpenBot replaces Grok Bot at a fraction of the cost. On a laptop, or with no time for upkeep, Grok Bot stays. ([OpenBot and Grok Bot](wiki/topics/openbot-vs-grok-bot.md))
+- On a computer that is always on, with plans you already pay for, OpenBot replaces Grok Bot at a fraction of the cost. On a laptop, or with no time for upkeep, Grok Bot stays. ([OpenBot and Grok Bot](wiki/topics/openbot-vs-grok-bot.md))
+- Users also weigh MausBot (Apache 2.0, deeper business controls), Hermes (better memory, more setup) and OpenClaw; their views are on the same page. ([Other alternatives](wiki/topics/openbot-vs-grok-bot.md#other-alternatives-users-compare))
 - The work that fits best: a research desk, a coding team under review, media and data work on the machine that holds the files, drafting, and monitoring with an outside alarm. ([Use cases](wiki/topics/use-cases.md#use-cases-the-wiki-recommends))
 
 {{sections}}
 
 ## Wiki
 
-The [wiki](wiki/README.md) is the reference behind this list: which OpenBot is which, product facts for both, models and subscriptions (Azure OpenAI, Claude plans and API credits, Codex, Grok), the comparison with Grok Bot, best practices with the practices that were adapted or rejected, use cases, security and governance, and every source. It is copied from my working wiki and refreshed as that changes.
+The [wiki](wiki/README.md) is the reference behind this list: which OpenBot this is, product facts, models and subscriptions (Azure OpenAI, Claude plans and API credits, Codex, Grok), the comparison with Grok Bot, best practices with the practices that were adapted or rejected, use cases, security and governance, and every source. It is copied from my working wiki and refreshed as that changes.
 
 ## How this list is built
 
