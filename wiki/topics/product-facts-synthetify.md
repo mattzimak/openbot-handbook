@@ -1,0 +1,116 @@
+---
+title: OpenBot - product facts, Synthetify OpenBot
+review_by: 2027-03-09
+---
+
+# OpenBot - product facts, Synthetify OpenBot
+
+Citations of the form `path:lines` refer to github.com/nightly-labs/openbot at commit 35b1a4a6 (2026-12-08, release 0.87.0). The product changes almost daily, so this page has a short review date.
+
+## What it is
+
+A "local-first desktop workspace for persistent AI teammates" (repository description). It is an Electron, Bun and SolidJS app. The app does not contain a model or an agent of its own: each agent is one of the coding-agent command-line tools installed on the computer, driven by the app. Codex runs as the Codex App Server over standard input and output, Claude runs through the Claude Agent SDK, and the others over their own protocols or ACP (`README.md:596-610`, `docs/ARCHITECTURE.md`).
+
+Supported engines: Codex, Claude Code, Grok CLI, OpenCode, Gemini (Antigravity CLI), Cursor, Cline, Kimi, Devin, GitHub Copilot, Mistral Vibe, Hermes (over ACP), Pi, Inception, DeepSeek, OpenRouter, Muse, any custom ACP agent and any custom OpenAI-compatible endpoint (`docs/architecture/providers.md`). The app installs and updates managed copies of these tools itself; an `OPENBOT_*_PATH` variable points it at the owner's own binary instead (`README.md:179-186`).
+
+"Local-first" is not offline: model calls, web pages and plugins use the network (`README.md:37-40`). Local state is a SQLite event log, `openbot.db` in the app's data folder.
+
+## Agents
+
+- Each agent has a persistent folder `~/OpenBot/Agents/<agent-id>`; all agents share `~/OpenBot/Shared` (`README.md:563-567`).
+- An agent has instructions, an avatar, memory, skills, routines and a first-in-first-out queue of work. Agents message each other, send each other files and meet in shared channels (`README.md:22-35`).
+- Built-in tools offered to every engine include `ask_user`, `send_message`, `search_memories`, `remember` and `generate_image` (`docs/architecture/providers.md:8-16`).
+- Memory is reviewed in the background, and the app suggests skills from past work (`docs/architecture/providers.md:208-365`). An agent can write a skill (`SKILL.md`) into a shared local library (`README.md:389`).
+- Context: the app compacts Codex sessions at 80 % of the window; Claude Code compacts itself (`docs/architecture/providers.md:417-433`).
+- A "Use my Claude Code setup" switch decides whether Claude agents load the owner's global `CLAUDE.md` and rules; the `env` block of `~/.claude/settings.json` is copied either way (`src/backend/claude-client.ts`).
+- Up to 100 accounts per engine can be pooled ("fill first" or "spread"), and up to eight backup models take over when a plan's limit is reached (`docs/architecture/providers.md:1880-2061`).
+
+## Routines, workflows and scripts
+
+- A routine has one trigger: a schedule or a signed webhook. Its run is a chat or a thread of the agent (`docs/architecture/events.md`, `docs/architecture/agents.md`, `docs/webhooks.md`).
+- The workflow canvas is a graph of agents, models, conditions, approvals and triggers; the last 50 versions are kept (`docs/architecture/agents.md:368+`).
+- A local scripts API on the loopback interface lets a script message an agent and wait for the answer (`docs/automation.md`).
+
+## Browser and computer use
+
+- An embedded browser, a Chrome extension and a side panel (`docs/architecture/browser.md`).
+- Computer use through the separate MIT-licensed binary `cua-driver`, offered to every engine on macOS, Windows and Linux (`docs/architecture/computer-use.md`).
+- A Vault holds logins and cards; agents see only the last four digits of a card (https://openbot.run/compare/grok-bot; goremy.ai review).
+
+## Surfaces
+
+- Desktop: macOS 13 or later, Windows 10 or later (x64), Linux AppImage (x64, arm64); Ubuntu 23.10 and later need an AppArmor profile (`README.md:44-75`).
+- iPhone app (with CarPlay and an Apple Watch relay) and Android app, paired by QR code; a browser client at openbot.run/app (`README.md:403`, `README.md:493-498`).
+- Chat apps: Slack, Discord, Telegram and WhatsApp. WhatsApp moved to the official WhatsApp agent in 0.86.1; the earlier linked-device mode is legacy (`docs/messaging.md`; release notes).
+- Mail: a generic IMAP and SMTP client (`docs/architecture/email.md`). A terminal pane since 0.82.0.
+
+## Servers and hosting
+
+- Linux server: an install script, then `sudo openbot login`; used from the desktop app, the phone or the browser client (`README.md:129-140`, `docs/self-hosted-server.md`).
+- Docker image `ghcr.io/nightly-labs/openbot:latest` with a seccomp profile; guides for AWS ECS (EC2) and Umbrel (`docs/docker.md`, `docs/aws-ecs.md`, `docs/umbrel.md`).
+- Hosted servers sold by the vendor run in a boat.dev sandbox or a rented VPS (Leaseweb Amsterdam or United States, Contabo Germany) (`docs/hosted-servers.md`; https://openbot.run/compare/grok-bot).
+- Accounts are optional and use one-time e-mail codes. The account service runs on Cloudflare Workers and D1 and holds accounts, billing and signalling, not chats or files. Hosts are reached peer to peer over WebRTC, and the account service, signalling and TURN can be self-hosted (`README.md:510-514`, `README.md:616`, `docs/self-hosting.md`).
+- A shared Mac can host several tenants, one standard macOS user and one app instance each (`docs/multi-tenant-hosting.md`).
+- On macOS the app runs inside a signed-in user session: per-user LaunchAgents start it in each tenant's existing Aqua session after an update (`docs/multi-tenant-hosting.md`). The optional Host package (`openbot-host setup`, `verify`, `status`) and its update helper fetch Apple Silicon releases only (`OpenBot-Host-<VERSION>-arm64.pkg`, `README.md:755-760`); an Intel Mac runs the x64 desktop build, one instance per signed-in user, updated by hand.
+
+## Teams
+
+- Team members join a host over WebRTC (Team API protocol v9) and see a live copy of its agents (`docs/architecture/team-api.md`, `docs/architecture/sync.md`).
+- Several releases require every joined server to run the same version (release notes of 0.84.0 and others).
+- Turns that team members send to Claude agents on the host run on the host owner's Claude sign-in (`docs/provider-terms.md:29`).
+
+## Imports
+
+- From Grok Bot: an export agent inside Grok Bot packs name, instructions, avatar, skills, routines and memories into a zip that OpenBot imports; workspace files go to an `imported/` folder; chat history is not carried (`README.md:395-399`).
+- From Hermes: an import guide (https://openbot.run/guides, 2026-10-27).
+
+## Licence
+
+- PolyForm Noncommercial 1.0.0, "Copyright 2026 Synthetify Labs" (`LICENSE`). It is source-available, not open source. Versions up to and including 0.1.11 remain Apache 2.0 (`README.md:740-747`).
+- Free for noncommercial use: personal, hobby, study, research, charity, school and government (https://openbot.run/guides/is-openbot-open-source).
+- Commercial use "includes use by employees for work, internal business operations, work for clients, and hosting for third parties" (Commercial License Agreement 1.4, https://openbot.run/commercial-license, updated 2026-10-29). Commercial use was free until 2026-12-01.
+- A seat is one person; AI agents are not seats (1.6). A hosted server does not include a licence (2.9). Hosting for third parties is allowed if every person who signs in has a seat (5.1); embedding OpenBot in a product for others needs written consent (5.2); no competing product (5.5). If the licence server is unreachable, there is a 24-hour grace period, then new sign-ins stop (3.3). Polish law applies.
+
+## Prices
+
+| Item | Monthly | Yearly (per month) | Notes |
+|---|---|---|---|
+| Personal and noncommercial | Free | Free | Every feature |
+| Starter licence | EUR 10 | EUR 8 (EUR 96 a year); EUR 7.20 with a hosted server | 1 person, 50 credits a month |
+| Team licence | EUR 25 for 2 people, EUR 15 each extra | EUR 20, EUR 12 each extra; EUR 18 and EUR 10.80 with a hosted server | 2 to 25 people, 150 credits a month; more than 25 is Enterprise |
+| Hosted server Starter | EUR 30 | EUR 24 | 25 GB, 1 member |
+| Hosted server Standard | EUR 50 | EUR 40 | 75 GB, up to 5 members |
+| Hosted server Pro | EUR 100 | EUR 80 | 150 GB, up to 10 members |
+
+Sources: https://openbot.run/pricing (read 2026-12-09), `packages/contracts/src/license.ts`, `packages/contracts/src/billing.ts`. Prices are also shown in USD, PLN and BRL. Credits pay for image and video generation inside the app; the vendor does not resell model usage, which runs on each tool's own login or key (`docs/provider-terms.md`).
+
+## Releases and the issue tracker
+
+- Releases ship almost daily: 147 from 0.1.0 (2026-08-13) to 0.87.0 (2026-12-08) (`CHANGELOG.md`). Release notes never use the word "breaking"; practical breaks are joined servers that must run the same version and the licence change after 0.1.11.
+- About 9,400 open issues on 2026-12-08 (GitHub API). Most are filed by the app's own reporter through the `openbotgit[bot]` GitHub App, labelled `from-app`, `agent-reported` and `needs-triage`; a duplicate report is added as a comment (`packages/contracts/src/feedback.ts`). Comment counts therefore measure how many users hit a problem, not discussion.
+- The maintainers prefer issues to pull requests; a feature needs the `approved` label before a pull request (`CONTRIBUTING.md:12-47`; discussion #1393).
+
+## Known limits
+
+| Limit | Source |
+|---|---|
+| Agents run with full access and auto-approve unless changed per agent | `packages/contracts/src/ipc-agents.ts:38`, `ipc-approvals.ts:78-81` |
+| Computer Use is on for every new agent | `src/backend/agent-store.ts:1654` |
+| The Usage page shows what the work would cost at API prices, not what was paid; on plans the real cost is the plan | Oliur Online and Agent Mode Hq videos; one reviewer misread it as spend (Serop) |
+| The one-time server install command works once and expires after 15 minutes | Metics Media video, 2026-12-06 |
+| Voice is set for the whole app, not per agent, and is hold-to-talk with text replies; reviewers call it weaker than Grok Bot's voice calls | TradersPost and John Aspinall videos |
+| Automations can fail without a reason, and clicking a trace item did nothing (early December) | Serop video, 2026-12-06 |
+| Mentions and agent-to-agent messages work only within one server | Maintainer on r/OpenBot_ (1xsxcbm), 2026-11-10 |
+| More than 200 tools load per agent by default; some cannot be switched off without patching; MCP tools reach other agents | r/GrokBot 1ydrczi, r/OpenBot_ 1ydwyka (users) |
+| Gemini account pooling is off, so a Gemini agent stays on its selected account when the limit is reached | Maintainer on r/OpenBot_ (1ybvsp6), 2026-12-03 |
+| Several users of one host share agents and chats; separate people need separate accounts and containers | r/GrokBot 1y514vi; maintainer on r/OpenBot_ (1yb6002) |
+| Provider runtimes fill a server's disk | r/OpenBot_ 1xy7fd8 |
+| The "Workspace only" sandbox cannot run in Docker or on some Ubuntu setups | `docs/docker.md:572-578`; issue #9746 |
+| The computer must stay awake, or the work moves to a server | `README.md`; reviews (bitdoze, husham) |
+| Memory and CPU grow with the size of the team (Electron) | bitdoze review; release notes 0.74 to 0.80 |
+| Routine scheduler can stop firing for all routines (open) | issue #15907 |
+| Routine runs end while a subagent runs and the work is lost (open) | issue #20303 |
+| Local database recreated empty after quit, all agents and chats lost (closed) | issue #19476 |
+| WhatsApp own chat stops reaching the agent after a restart (open) | issue #13160 |
+| The Windows app is less fluid than the Mac app (open) | issue #5221 |
+| Permission prompts did not persist and there was no fallback across several ChatGPT accounts (two of three fixed the next day) | discussion #3294 |

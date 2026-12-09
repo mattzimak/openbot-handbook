@@ -1,0 +1,6 @@
+# gitleaks configuration - uses the default rule set shipped with gitleaks.
+# Run locally: gitleaks protect --staged   (pre-commit)   or   gitleaks detect   (history)
+title = "openbot-handbook"
+
+[extend]
+useDefault = true

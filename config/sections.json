@@ -1,0 +1,18 @@
+{
+ "_about": "Section order and blurbs for README.md. Names must match the 'section' values in data/links.csv. kind: links = link entries only. min_entries counts rendered items per section; tools/lint.py fails below it.",
+ "repo": "mattzimak/openbot-handbook",
+ "badge_status": "Unofficial",
+ "min_entries": 2,
+ "sections": [
+  {
+   "name": "Learn",
+   "kind": "links",
+   "blurb": "Twenty videos, chosen from 77 candidates and checked against their captions for the wiki. Each note says what the video is good for and its caveat (sponsor, affiliate link, version tested). Scored tests and long-term use teach more than tours."
+  },
+  {
+   "name": "Official sources",
+   "kind": "links",
+   "blurb": "The two products' own sites and repositories. Read the release notes before an update: both ship several releases a week."
+  }
+ ]
+}
