@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-10 - Matt's setup (private page): decisions 6 to 9 from the install. The account uses the agency address. A handover means a new install with the client's own account and seats. The first help in mind is a team helper whose drafts n8n posts to Slack. The seat is deferred until the pilot is verified.
 - 2026-12-10 - Security: new section "Remote setup over the debugging port". Version 0.87.0 accepts Electron's `--remote-debugging-port`, so the first-run screens can be driven over an SSH tunnel. The endpoint has no authentication and listens on the shared loopback, so the flag is used only during supervised setup and is removed before the app is left unattended. The private runbook records the same method and the state of step F.
 - 2026-12-09 - macOS download checks: Intel and Apple silicon builds, the per-platform checksum file and Sigstore provenance (`gh attestation verify`), and the Mac app's signer "Akudama GmbH" (team ZTRDTUL87R, pinned by the repo) on Product facts, Best practices rule 2 and Security; the private setup runbook records the verified 0.87.0 install.
 - 2026-12-09 - Setup runbook (private page): read-only checks of the pilot host recorded, the admin's home closed to other users before the agent user is created (a new Standard user is in group staff and could read a 750 home), the sudo block cut to creating the agent user with a closed home and setup-only SSH access, and the automatic-login choice restated (macOS signs in one user by itself).
