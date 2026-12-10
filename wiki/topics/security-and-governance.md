@@ -38,6 +38,12 @@ Users react to the defaults in two ways. One uninstalled the app after an agent 
 - Turns that team members send to Claude agents on a host run on the host owner's Claude login (`docs/provider-terms.md:29`). The vendor rates that "High" risk against Anthropic's terms.
 - Any model proxy on the loopback interface without its own authentication is reachable by every agent that has a shell, and so is any key it adds.
 
+## Remote setup over the debugging port
+
+- In first-hand use (version 0.87.0, Electron 45.3.4, macOS 15, checked 2026-12-10) the desktop app started with Electron's `--remote-debugging-port=<port>` accepted the Chrome DevTools protocol on `127.0.0.1`. An administrator working over SSH can then read and click through the first-run screens of another macOS user's OpenBot through an SSH tunnel, without Screen Sharing.
+- The DevTools endpoint has no authentication. Loopback is shared by every user on the machine, so while the port is open any local process, including other agents on the same host, can drive the app and everything it is signed in to. The flag is used only during a supervised setup. Before the app is left unattended, it is quit and opened again without the flag, and a request to `http://127.0.0.1:<port>/json/version` must get no answer.
+- Sign-in codes and provider sign-ins stay with the account holder even when the window can be driven remotely.
+
 ## Data paths reported by users
 
 - The Android app reached the host through the vendor's servers, not directly ([r/OpenBot_ 1xqndx1](https://www.reddit.com/r/OpenBot_/comments/1xqndx1/)); this fits a TURN relay, which is used when a direct WebRTC connection fails and can be self-hosted (`docs/self-hosting.md`).
