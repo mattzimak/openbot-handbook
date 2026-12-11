@@ -17,6 +17,12 @@ OpenBot gives agents the computer and asks for nothing unless told to: full acce
 
 Only the user can widen an agent's access (`docs/architecture/agents.md:1420-1424`). Computer Use controls the whole desktop through `cua-driver`, and it is **on for every new agent**: `computerUse: true` in the agent record (`src/backend/agent-store.ts:1654`), and an agent without the field counts as enabled (`packages/contracts/src/ipc-agents.ts:44-46`). A tester on 0.52.1 saw no first-launch consent screen, although the README describes one (Agent Mode Hq video, 2026-10-29).
 
+First-hand on version 0.87.0 with a Claude Code agent (macOS, 2026-12-12):
+
+- A new agent started at Full access with Computer Use on. The agent's access menu offered only "Workspace only" and "Full access"; there was no "Ask first" for this engine.
+- The app describes Workspace only like this: writes are limited to the agent's workspace, the shared folder and the temporary folders; reads and network stay available; "A file edit outside asks you first. A command cannot write outside." Computer Use and the OpenBot browser are not limited by it, so Computer Use is switched off separately.
+- Tested on the agent: a file-tool write to the user's Desktop stopped at an approval card ("Change files ... outside the agent's workspace") and was denied; a shell `touch` in the user's Documents failed with "Operation not permitted" from the sandbox; a write inside the workspace went through without a prompt. Neither outside file existed afterwards. For a Claude agent, Workspace only therefore gives a sandbox for commands and an approval for outside edits, but no approval before each command.
+
 "Ask first" has not always meant ask first. The release notes record four gaps, each closed since:
 
 | Release | Gap that was closed |
@@ -56,6 +62,7 @@ Users react to the defaults in two ways. One uninstalled the app after an agent 
 
 - Product analytics go to the vendor's self-hosted OpenPanel without chat content (`PRIVACY.md:265-300`).
 - "When analytics is off or not answered, the desktop app, the local host, the browser app and the mobile app still send basic product events and error reports", with an anonymous install id (`PRIVACY.md:504-516`). Billing events from the account service cannot be stopped from the app.
+- On the first-run screen of version 0.87.0 the analytics box "Help make OpenBot better" ("Share usage with your account. Never chats or files.") was unticked by default (seen first-hand 2026-12-12). Leaving it unticked still leaves the basic events above.
 
 ## Reliability reports that bear on data
 

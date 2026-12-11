@@ -7,6 +7,10 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-12 - First-hand install of 0.87.0 on macOS added to three pages.
+  - Product facts: the first-run screens; the Claude download is Anthropic's signed Claude Code with per-file SHA-256; Connect runs `claude auth login --claudeai` and keeps the sign-in in the login keychain; the weekly plan meter and the bundled OpenCode engine.
+  - Security: analytics unticked by default; for a Claude agent only Workspace only and Full access exist, with no Ask first; the Workspace only test result (outside edit asks, outside command blocked by the sandbox, no approval per command).
+  - Best practices rule 7: automatic download and server-member updates on by default; an admin-owned app bundle is the pin that held.
 - 2026-12-10 - Matt's setup (private page): decisions 6 to 9 from the install. The account uses the agency address. A handover means a new install with the client's own account and seats. The first help in mind is a team helper whose drafts n8n posts to Slack. The seat is deferred until the pilot is verified.
 - 2026-12-10 - Security: new section "Remote setup over the debugging port". Version 0.87.0 accepts Electron's `--remote-debugging-port`, so the first-run screens can be driven over an SSH tunnel. The endpoint has no authentication and listens on the shared loopback, so the flag is used only during supervised setup and is removed before the app is left unattended. The private runbook records the same method and the state of step F.
 - 2026-12-09 - macOS download checks: Intel and Apple silicon builds, the per-platform checksum file and Sigstore provenance (`gh attestation verify`), and the Mac app's signer "Akudama GmbH" (team ZTRDTUL87R, pinned by the repo) on Product facts, Best practices rule 2 and Security; the private setup runbook records the verified 0.87.0 install.
