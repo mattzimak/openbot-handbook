@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-12 - Models and subscriptions: the Azure custom endpoint is confirmed in a running install (0.88.0, gpt-6.2-astra, OpenCode harness), with the form values, the limits of Find models, how the key is stored, the Full access default and the input tokens of a small turn.
 - 2026-12-12 - First-hand install of 0.87.0 on macOS added to three pages.
   - Product facts: the first-run screens; the Claude download is Anthropic's signed Claude Code with per-file SHA-256; Connect runs `claude auth login --claudeai` and keeps the sign-in in the login keychain; the weekly plan meter and the bundled OpenCode engine.
   - Security: analytics unticked by default; for a Claude agent only Workspace only and Full access exist, with no Ask first; the Workspace only test result (outside edit asks, outside command blocked by the sandbox, no approval per command).

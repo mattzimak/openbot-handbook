@@ -28,7 +28,7 @@ A test against an Azure OpenAI resource sent one prompt with one function tool t
 
 ### OpenBot on Azure
 
-Two routes work; both were confirmed in the source and changelog, not in a running install. No Reddit thread read for this wiki (September to early December 2026) reports OpenBot on Azure OpenAI; the only Azure mention is a six-person business that chose LibreChat on a private Azure VM instead ([r/AI_Agents 1xuqnj3](https://www.reddit.com/r/AI_Agents/comments/1xuqnj3/)).
+Two routes work. Route 1 was confirmed in a running install (0.88.0 on macOS, 2026-12-12, see below); route 2 only in the source and changelog. No Reddit thread read for this wiki (September to early December 2026) reports OpenBot on Azure OpenAI; the only Azure mention is a six-person business that chose LibreChat on a private Azure VM instead ([r/AI_Agents 1xuqnj3](https://www.reddit.com/r/AI_Agents/comments/1xuqnj3/)).
 
 **Route 1: a custom OpenAI-compatible endpoint.** Fields: name, base URL, API key (sent as `Authorization: Bearer`), a model list (up to 64, each with an optional context window, output limit, reasoning efforts and image or PDF input), up to 32 extra headers, and the harness, OpenCode (default) or Pi (`packages/contracts/src/ipc-custom-providers.ts`).
 
@@ -36,6 +36,11 @@ Two routes work; both were confirmed in the source and changelog, not in a runni
 - Therefore the base URL is `https://<resource>.openai.azure.com/openai/v1`, not the `cognitiveservices.azure.com` host the Azure portal shows. On the portal host the harness falls back to Chat Completions and every astra turn with a tool fails with the 400 above.
 - Model ids are the deployment names. A second deployment (for example gpt-5.6-sol) can be set as a backup model; up to eight are allowed (`docs/architecture/providers.md:1880-1925`).
 - History: in 0.52.0 every Azure v1 turn failed with that 400 (issue #3454); pull request #3486, merged 2026-10-27, moved Azure v1 endpoints to the Responses API with `store: false`. An end-to-end test script for Azure v1 sits in `scripts/opencode-azure-responses-e2e.ts`.
+- Running install, 2026-12-12, version 0.88.0 on macOS, gpt-6.2-astra through the OpenCode harness: the agent raised a question card through OpenBot's own question tool, ran a shell command and reported its output, with no 400. Form values: provider ID (lowercase letters, numbers, hyphens, underscores), display name, the base URL above, the API key, model ID `gpt-6.2-astra`, context window 1,050,000, max output 128,000, efforts Low, Medium, High, Extra high and Max, accepts Images. Azure answered a function-tool request at each of those five efforts. None is refused by the model, and Minimal was not tested, so both stay unticked.
+- Find models is of little use on Azure: the v1 `/models` list returned 517 catalogue entries, not the resource's deployments. The deployment name is typed by hand.
+- After the form is saved, the key does not appear in plain text in OpenBot's data folder; the base URL does (`openbot-custom-providers-v1.json`, mode 600).
+- A saved custom provider becomes the selected default on the first-run screen, so the first agent starts on it, at effort Medium. That agent's permission was **Full access** by default.
+- Small turns carry a large prompt: the first greeting and one echo command, plus five tiny direct API tests, came to 12 requests and about 279,000 input tokens on the Azure meter.
 - No `api-version` field exists; the older deployment-style URLs with `?api-version=` are not handled [VERIFY].
 
 **Route 2: Codex agents through `~/.codex/config.toml`.** Codex agents run under the owner's normal Codex home and read its configuration, including a custom `model_provider` with its own `base_url` (supported since 0.69.0; the model picker then shows "Uses <provider> from your Codex CLI settings") (`src/backend/agent/codex-model-source.ts`; `CHANGELOG.md:10692`, `9389`).
