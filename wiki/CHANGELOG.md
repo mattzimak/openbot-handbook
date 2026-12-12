@@ -7,6 +7,11 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-12 - First-hand facts from a manual update to 0.88.0.
+  - Product facts: the "What's new" dialog after the update; `AGENTS.md` in the workspace is the agent's instructions, shown as "Rules this agent always follows".
+  - Security: a Claude agent still has no Ask first; an OpenCode agent offers all three levels, and its Workspace only sandboxes the whole OpenCode process; new agents again start at Full access with Computer Use on and all folders.
+  - Best practices rule 12: drafts leave through an automation webhook that posts with its own bot token to one fixed destination, so the agent never holds a messaging token.
+  - Private pages: the host's 0.88.0 install with its rollback copy, the custom provider and the research agent, the live drafts-to-DM path with its architect review, and the budget alert.
 - 2026-12-12 - Models and subscriptions: the Azure custom endpoint is confirmed in a running install (0.88.0, gpt-6.2-astra, OpenCode harness), with the form values, the limits of Find models, how the key is stored, the Full access default and the input tokens of a small turn.
 - 2026-12-12 - First-hand install of 0.87.0 on macOS added to three pages.
   - Product facts: the first-run screens; the Claude download is Anthropic's signed Claude Code with per-file SHA-256; Connect runs `claude auth login --claudeai` and keeps the sign-in in the login keychain; the weekly plan meter and the bundled OpenCode engine.

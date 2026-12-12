@@ -23,6 +23,12 @@ First-hand on version 0.87.0 with a Claude Code agent (macOS, 2026-12-12):
 - The app describes Workspace only like this: writes are limited to the agent's workspace, the shared folder and the temporary folders; reads and network stay available; "A file edit outside asks you first. A command cannot write outside." Computer Use and the OpenBot browser are not limited by it, so Computer Use is switched off separately.
 - Tested on the agent: a file-tool write to the user's Desktop stopped at an approval card ("Change files ... outside the agent's workspace") and was denied; a shell `touch` in the user's Documents failed with "Operation not permitted" from the sandbox; a write inside the workspace went through without a prompt. Neither outside file existed afterwards. For a Claude agent, Workspace only therefore gives a sandbox for commands and an approval for outside edits, but no approval before each command.
 
+Version 0.88.0, same host, after a manual update (2026-12-12):
+
+- A Claude agent's access menu still offers only "Workspace only" and "Full access".
+- An agent on the OpenCode engine offers all three: Workspace only, Ask first and Full access. Its Workspace only works differently, in the app's words: "The whole OpenCode process runs in a sandbox, so a write outside fails". The app marks it macOS only. Computer Use and the OpenBot browser are again outside the limit.
+- A new agent again started at Full access, with Computer Use on and Folders set to all files, so all three are changed before the agent's first task.
+
 "Ask first" has not always meant ask first. The release notes record four gaps, each closed since:
 
 | Release | Gap that was closed |
