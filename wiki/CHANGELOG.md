@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-15 - Product facts: one account shows all its servers on the phone, and one licence covers every host the account owns. Private setup page: one account with two hosts on the Mac mini, assessed.
 - 2026-12-15 - Product facts: how a desktop host is reached from another Mac or a phone (publishing, WebRTC, relays, private network mode), member limits per host, and the self-hosted server being Linux only.
 - 2026-12-15 - Private runbook: a power cut left the pilot host's agent user signed out for 11 hours, because macOS signs in only one user by itself; proposed fix (agent user signs in automatically, the other user's services move to boot-time daemons) recorded, not applied.
 - 2026-12-15 - Best practices: rule 4 says what a closed home is on macOS (mode 700, because the agent user shares the group `staff`). Private page: the own lane gets a grants desk next to the content bots, working through an existing applications tracker's agent API; setup scripts and a review.
