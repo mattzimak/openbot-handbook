@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-15 - Product facts: where each extra Claude account lives (own config folder and keychain item), per-account usage on the row, and why a second sign-in can end in "already connected". Private pages: both Claude plans checked on the own-lane host with a real turn each, its update switches set, and a safe restart order for the debugging port.
 - 2026-12-15 - Product facts: a second instance on the same Mac and account offers "Start new on this computer" and becomes a second server (test passed); several Claude accounts per server with an optional pool. Private setup page: the own-lane host on the Mac mini.
 - 2026-12-15 - Product facts: one account shows all its servers on the phone, and one licence covers every host the account owns. Private setup page: one account with two hosts on the Mac mini, assessed.
 - 2026-12-15 - Product facts: how a desktop host is reached from another Mac or a phone (publishing, WebRTC, relays, private network mode), member limits per host, and the self-hosted server being Linux only.
