@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/github/license/mattzimak/openbot-handbook)](https://github.com/mattzimak/openbot-handbook/blob/main/LICENSE) ![Last commit](https://img.shields.io/github/last-commit/mattzimak/openbot-handbook?label=updated) ![15 entries](https://img.shields.io/badge/15%20entries-2ea043) ![0 dead links](https://img.shields.io/badge/0%20dead%20links-2ea043) ![Unofficial](https://img.shields.io/badge/Unofficial-lightgrey)
 
-15 entries · last verified 2026-12-09 · 15 links checked · 0 dead
+15 entries · last verified 2026-12-15 · 15 links checked · 0 dead
 
 One founder's handbook for Synthetify OpenBot (openbot.run), a desktop app that runs the coding-agent tools you already have (Claude Code, Codex, Grok CLI and others) as a team of persistent agents on your own machine or server: a self-hosted alternative to Grok Bot. Other projects share the name; this handbook covers openbot.run only. This page holds the best practices by topic, the [wiki](wiki/README.md) with the evidence behind each one, and the videos worth your time.
 
@@ -99,7 +99,7 @@ Thirteen videos about OpenBot (openbot.run), chosen from 77 candidates and check
 
 The product's own site and repository. Read the release notes before an update: it ships several releases a week.
 
-- [nightly-labs/openbot](https://github.com/nightly-labs/openbot) - Source of Synthetify OpenBot under PolyForm Noncommercial, with near-daily release notes and docs on the self-hosted server, Docker, multi-tenant Macs and provider terms. · 15k stars · updated 2026-12
+- [nightly-labs/openbot](https://github.com/openbot-hub/openbot) - Source of Synthetify OpenBot under PolyForm Noncommercial, with near-daily release notes and docs on the self-hosted server, Docker, multi-tenant Macs and provider terms. · 16k stars · updated 2026-12
 - [Synthetify OpenBot (openbot.run)](https://openbot.run) - The vendor's site for Synthetify OpenBot: downloads, pricing, the commercial licence and guides. The comparison pages there favour the product.
 
 ## Wiki
@@ -120,7 +120,7 @@ From there everything is automated and reproducible from this repo alone:
 
 Nothing in this README is edited by hand. Fixes go to `data/overrides.json` (keyed by the entry id in `data/links.csv`) and the next build picks them up.
 
-Current build: 15 entries in 2 sections, 0 field notes. Links checked: 15, dead: 0, last check: 2026-12-09. What the sync excluded and why is in `data/_report.md`.
+Current build: 15 entries in 2 sections, 0 field notes. Links checked: 15, dead: 0, last check: 2026-12-15. What the sync excluded and why is in `data/_report.md`.
 
 ## License
 
