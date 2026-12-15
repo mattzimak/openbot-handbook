@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-15 - Private page: content bots move to OpenBot in an own lane on the MacBook (separate macOS user, read-only rules folder, six bot cards in a workspace guide).
 - 2026-12-12 - Private pages: a campaign layout for the pilot host (campaigns as briefs in mission folders under one research agent, one gate chain from target to send, what is missing before the first run), and a check of the second install against the rule that agents never run under the owner's macOS user.
 - 2026-12-12 - First-hand facts from a manual update to 0.88.0.
   - Product facts: the "What's new" dialog after the update; `AGENTS.md` in the workspace is the agent's instructions, shown as "Rules this agent always follows".
