@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-15 - Private runbook: automatic sign-in of the host user tested with a real restart, with two macOS traps (the stored sign-in password and the login keychain do not always follow a password change)
 - 2026-12-15 - Private pages: each of the two hosts on the mini now has its own Azure resource (own key, usage meter and monthly budget), with model capacity moved from an idle resource because the global pool was full; keys reach the app by a clipboard handoff the owner pastes.
 - 2026-12-15 - Product facts: where each extra Claude account lives (own config folder and keychain item), per-account usage on the row, and why a second sign-in can end in "already connected". Private pages: both Claude plans checked on the own-lane host with a real turn each, its update switches set, and a safe restart order for the debugging port.
 - 2026-12-15 - Product facts: a second instance on the same Mac and account offers "Start new on this computer" and becomes a second server (test passed); several Claude accounts per server with an optional pool. Private setup page: the own-lane host on the Mac mini.
