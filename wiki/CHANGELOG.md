@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-17 - Private runbook: the second host user on a shared Mac is signed in after a restart by a script over Screen Sharing, because macOS signs in only one user by itself
 - 2026-12-17 - Private runbook: the host user got a second sign-in name (a macOS account alias), so the name matches the host without renaming the account or moving its files
 - 2026-12-15 - Private runbook: automatic sign-in of the host user tested with a real restart, with two macOS traps (the stored sign-in password and the login keychain do not always follow a password change)
 - 2026-12-15 - Private pages: each of the two hosts on the mini now has its own Azure resource (own key, usage meter and monthly budget), with model capacity moved from an idle resource because the global pool was full; keys reach the app by a clipboard handoff the owner pastes.
