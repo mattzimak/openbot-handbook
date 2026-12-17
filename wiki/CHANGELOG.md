@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-17 - Models and subscriptions, OpenBot on Azure: several models on one custom endpoint (GPT-6.3 Astra, GPT-6.2 Astra, GPT-6 Luna) with the efforts each accepts and measured latency; one model per agent by role, lower effort before a smaller model, the previous version as backup; Escape in the Efforts menu drops the unsaved form. Private pages: both hosts' Azure resources hold 6.3 Astra and Luna.
 - 2026-12-17 - Product facts: the per-agent Local scripts switch (scripts on the computer may message the agent, run its routines and answer its approvals; it does not let the agent run scripts) and the "Updated its instructions" note when AGENTS.md changes. Best practices rule 8: a Workspace only desk goes inside `~/OpenBot/Shared`; rule 12: Workspace only limits writes, not reads, so keys the role must not hold live in another macOS user and shared material is handed over read-only. Private pages: the MZ host finished (two agents locked and tested, three Startup OS keys, nightly backup) and repository access added to the pipeline.
 - 2026-12-17 - Security and governance: a `permissions.deny` list in a Claude agent's folder did not stop the denied tool in 0.89.0; narrow tools with Workspace only, Computer Use off and skill removal instead
 - 2026-12-17 - Models and subscriptions: new GitHub Copilot section (Copilot CLI over ACP, sign-in, premium requests per prompt times the model rate, monthly allowance, a new model can reach Copilot before Azure)
