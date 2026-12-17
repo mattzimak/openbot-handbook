@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-17 - Product facts: remote updates on a macOS host need a bundle and folder the host user can write (a per-user copy in ~/Applications); tested 0.89.0 to 0.90.0 from the client. Models: provider names without "/" (the picker splits them), an empty key field on edit keeps the saved key, the previous version as an automatic backup model with measured step times. Private pages: AM host on remote updates and 0.90.0, Scout backup, MacBook leftover provider removed.
 - 2026-12-17 - Product facts: the source repository moved to `openbot-hub/openbot` (a transfer, the old path redirects; the app's update feed still names the old one). Private pages: 0.90.0 downloaded on the client Mac and held by the pin.
 - 2026-12-17 - Product facts: the Claude Add account sign-in opens on the host and its link is not shown or logged, so a remote owner finishes it over screen sharing on an unlocked session; a new account shows no usage until its first turn. Private pages: both Claude plans on the AM host.
 - 2026-12-17 - Models and subscriptions, OpenBot on Azure: key handoff without typing it (tested key on the clipboard, a watcher clears it as soon as the provider shows a stored secret); the key is stored in a longer encoded form. Private pages: both hosts' Azure keys saved.
