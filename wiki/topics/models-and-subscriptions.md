@@ -121,6 +121,13 @@ OpenBot reads the model list from the Agent SDK at run time; its fallback list i
 - The Composio and Zapier MCP servers failed with the Antigravity (Gemini AI Pro) provider for one user ([r/OpenBot_ 1y2hcwc](https://www.reddit.com/r/OpenBot_/comments/1y2hcwc/)).
 - The largest migration thread runs OpenBot on a Gemini Pro annual plan, USD 86 a year (r/GrokBot 1y514vi, below).
 
+## GitHub Copilot
+
+- OpenBot runs GitHub's own Copilot CLI over ACP. Download on the GitHub Copilot row in More providers installs and pins `copilot`, and OpenBot starts it with `copilot --acp`. Sign in opens GitHub's sign-in page in the browser, and the CLI keeps the sign-in in the system keychain. A `COPILOT_GITHUB_TOKEN`, `GH_TOKEN` or `GITHUB_TOKEN` set for OpenBot takes precedence, and Disconnect cannot remove it. Copilot agents run on the host computer (`README.md:288-295`, read 2026-12-17).
+- It needs a GitHub account with a Copilot plan, Business and Enterprise seats included. Through it, an OpenBot agent can use the models that the plan and the organization's model policy allow. A new OpenAI model can reach a Copilot plan before an Azure AI Foundry deployment of it is open to a given subscription (seen 2026-12-17 for GPT-6.3 Astra; [VERIFY] the model id and multiplier in the CLI's model list after sign-in).
+- Billing differs from Azure. Each prompt to the Copilot CLI uses one premium request, multiplied by the model's rate. Each plan has a monthly allowance per user that resets on the 1st at 00:00 UTC, and use beyond it is billed only if the organization enables overages. The multipliers "are subject to change" ([GitHub docs, Copilot requests](https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/copilot-requests), [premium requests](https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/github-copilot-premium-requests), read 2026-12-17 via Context7). The Copilot SDK lists each model's multiplier and token prices (`models.list`).
+- For a scheduled or unattended agent, each run's prompts come out of the same seat allowance as the person's own Copilot use, so a busy routine can use up the month. A seat from an employer's or client's organization also brings that organization's usage policy and data terms; work for other companies on it is a question for that organization.
+
 ## API keys, routers and local models
 
 - Adding an API key: Server settings, Providers, Add API key, pick a model, send a test message (maintainer, [r/OpenBot_ 1y80nsq](https://www.reddit.com/r/OpenBot_/comments/1y80nsq/)).
