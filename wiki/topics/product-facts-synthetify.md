@@ -69,6 +69,7 @@ Supported engines: Codex, Claude Code, Grok CLI, OpenCode, Gemini (Antigravity C
 
 - Team members join a host over WebRTC (Team API protocol v9) and see a live copy of its agents (`docs/architecture/team-api.md`, `docs/architecture/sync.md`).
 - Several releases require every joined server to run the same version (release notes of 0.84.0 and others).
+- The source repository moved from the `nightly-labs` organization to `openbot-hub/openbot` by 0.90.0 (2026-12-15): the GitHub API answers the old path with a 301 to the same repository id, created 2026-08-12, so it is a transfer, not a new repository; the 0.90.0 release notes link to the new path. The desktop app's update feed (`app-update.yml`, 0.89.0) still names `nightly-labs/openbot`, which keeps working through the redirect (checked 2026-12-17). Release assets for 0.90.0 still include the x64 DMG with its sigstore bundle and SPDX file. A download script or pin that hardcodes the old path should follow redirects or switch to the new one.
 - Turns that team members send to Claude agents on the host run on the host owner's Claude sign-in (`docs/provider-terms.md:29`).
 
 ## Imports
