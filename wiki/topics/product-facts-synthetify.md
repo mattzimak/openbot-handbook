@@ -36,6 +36,20 @@ Supported engines: Codex, Claude Code, Grok CLI, OpenCode, Gemini (Antigravity C
 - A local scripts API on the loopback interface lets a script message an agent and wait for the answer (`docs/automation.md`).
 - Each agent has a **Local scripts** switch (agent settings, 0.89.0, read 2026-12-17). Turned on, scripts on the computer may message that agent, run its routines and accept or decline its approvals. It does not let the agent run scripts, so an agent that only works in chat keeps it off.
 
+## Connected apps (MCP)
+
+Read from the code and documentation at github.com/openbot-hub/openbot commit 056c99f (2026-12-17) and seen in the app (0.89.0 host, 2026-12-17).
+
+- The Marketplace lists apps by category, for example Productivity 86, Documents 12, Design 25, Research 27, Data & Analytics 41 and Automation 19 apps on 2026-12-17. Notion, Linear, GitHub, Supabase, Granola, Gmail, Google Calendar, Google Drive, Atlassian, Figma, Fireflies, Calendly, Stripe, Vercel, Cloudflare and Context7 are there. Strava and Outlook were not; an app outside the list is added with "Add custom" (a URL or a local command).
+- Each app is one MCP server row on the host: `stdio` (a local command with its environment) or `http` (an address with fixed headers). A remote app signs in with OAuth in the browser, and OpenBot renews its token before each thread start with no browser (`docs/architecture/integrations.md`, "How an MCP sign-in renews and ends").
+- A joined client can connect an app for a host. The sign-in page opens in the client computer's browser, where its user is usually signed in already, and the callback is relayed to the host (the callback relay, `sign-in-relay-v1`). Tested 2026-12-17: apps connected from a MacBook client appeared on a Mac mini host within a minute.
+- Several accounts of one app are separate rows; the second gets `#account-<id>` on its address and its own sign-in ("More than one account of one MCP server").
+- **An app reaches every agent of the host by default** (`agents: null`), agents with full access included. The Marketplace page of a connected app has an Agents section that limits it to named agents ("Who gets each MCP server"). A change to the list starts a new provider session for each agent concerned.
+- **There is no switch per tool.** An app's write tools come with its read tools ("Not covered: Access for each tool"). A "read only" rule for an agent is therefore an instruction, not a control.
+- An agent that holds OpenBot's MCP management tools can add a server, and a server added that way keeps `agents: null`, so it reaches every agent.
+- Gmail, Google Calendar and Google Drive run through Google's own MCP servers with a monthly meter per app: 5,000 free calls a month, then 1 credit per 50 calls, with a monthly credit limit the owner sets in Server Settings > Google apps (`packages/contracts/src/google-apps-usage.ts`). Google Docs, Sheets and Slides keep a daily limit. Google bills a new tier from 2027-04, so these numbers may change then.
+- A host keeps up to 100 MCP servers, disabled ones included.
+
 ## Browser and computer use
 
 - An embedded browser, a Chrome extension and a side panel (`docs/architecture/browser.md`).

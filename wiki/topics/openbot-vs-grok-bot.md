@@ -65,7 +65,7 @@ An r/AI_Agents thread on ChatGPT Dot, Grok Bot and OpenBot turns into a debate o
 1. Add Synthetify's export agent inside Grok Bot and ask it to "Export my agents for OpenBot".
 2. Import the zip in OpenBot. Name, instructions, avatar, skills, routines and memories carry over; workspace files land in `imported/`; chat history does not (`README.md:395-399`).
 3. Set each imported agent's engine, model and access level; imported agents inherit the full-access default.
-4. Reconnect apps: Grok Bot's connectors do not move.
+4. Reconnect apps: Grok Bot's connectors do not move, and they cannot be exported either. The list lives on Grok Bot's servers; the Mac app caches only the number of connected apps (seen 2026-12-17). Write the list down from Grok Bot's settings first, then connect each app in OpenBot's Marketplace and limit it to the agents that use it ([Product facts](product-facts-synthetify.md#connected-apps-mcp)).
 
 ## Running both
 
