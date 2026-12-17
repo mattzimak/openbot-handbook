@@ -40,6 +40,7 @@ Synthetify OpenBot (openbot.run, github.com/nightly-labs/openbot) is a desktop a
 - [Best practices](topics/best-practices.md) - the wiki's numbered recommendations, and the practices it adapted or rejected
 - [Use cases](topics/use-cases.md) - what users run on it, with the limits they report
 - [Security and governance](topics/security-and-governance.md) - access levels, credentials, telemetry, data loss reports, data residency
+- [Repositories and git access](topics/repositories-and-git-access.md) - the built-in GitHub connector read from the code, eight ways to give a host repository access compared, the recommendation, incidents
 - [Sources](sources.md) - repositories, vendor pages, Reddit, YouTube, Instagram, X, reviews
 - [Changelog](CHANGELOG.md)
 

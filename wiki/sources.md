@@ -7,6 +7,13 @@ review_by: 2027-03-09
 
 Everything below was read between 2026-12-08 and 2026-12-09. Social posts and pages were read only; nothing was posted, liked or signed up for. Vendor pages and creator posts with referral links or sponsors are marked, because they favour the product they promote.
 
+## Repository access research (2026-12-17)
+
+- OpenBot code: `src/main/github-connector-service.ts`, `github-bot-tokens.ts`, `github-mcp-proxy.ts`, `github-connector-config.ts`, `docs/self-hosting.md`, `apps/auth-api/README.md` (openbot-hub/openbot, the redirect target of nightly-labs/openbot). Basis of the connector table on [Repositories and git access](topics/repositories-and-git-access.md).
+- GitHub docs: deploy keys, installation access tokens (up to 500 repositories per token), installing your own App, App visibility ("Any account"), third-party App installs, personal access token policies, Terms of Service (one free machine account), rulesets and plans, REST rulesets, Copilot cloud agent risks; github/github-mcp-server configuration and App authentication.
+- Other vendors: Claude Code on the web, GitHub Actions and sandboxing docs; Claude Managed Agents GitHub page; OpenClaw GitHub identity docs; OpenAI and Devin GitHub help pages.
+- Practitioners (about 48 sources, 2025-05 to 2026-12): blogs on agent GitHub identities and brokers, Hacker News threads, r/openclaw, Claude Code issues #42849 and #112583. Full list in the knowledge vault note `agent-git-access-benchmark-2026-12`.
+
 ## Code and release notes
 
 - OpenBot: https://github.com/nightly-labs/openbot, cloned at commit 35b1a4a6 (2026-12-08, release 0.87.0). Read: README, `CHANGELOG.md` (0.1.0 to 0.87.0), `LICENSE`, `SECURITY.md`, `PRIVACY.md`, `CONTRIBUTING.md`, `docs/` (architecture, providers, agents, events, browser, computer use, messaging, email, Docker, AWS ECS, self-hosted server, hosted servers, self-hosting, multi-tenant hosting, team API, provider terms, webhooks, automation), `packages/contracts/src/` (agents, approvals, licence, billing, feedback) and `src/backend/` (Claude client, stored sign-in, agent store). Issues and discussions through the GitHub API on 2026-12-08: #19476, #20303, #15907, #6167, #15780, #13160, #5221, #9746, #12235, #25268, #26105, #3454, #3460, discussions #3294, #1393, #391; pull requests #3486, #7208.
