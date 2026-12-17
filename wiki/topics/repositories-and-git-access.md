@@ -49,6 +49,22 @@ Scores are the wiki's judgement for the case "several agents on one host read pr
 - **No agent in the credential's user.** A key "held by the admin user" protects nothing if an agent (OpenBot, Hermes, OpenClaw or any other) also runs as that user. Check `launchctl list` and the running processes of the user that will hold the key.
 - **No old broad credential on the host.** An SSH key or token that reaches the owner's whole GitHub account defeats the narrow design. Find it (`ssh -T git@github.com` as each user, `~/.ssh`, `gh auth status`, `~/.git-credentials`) and retire or replace it.
 
+## Built and tested (2026-12-17)
+
+The read design above runs on a Mac mini with two OpenBot hosts and seven repository owners. What the build taught:
+
+- **Installs can land on "All repositories".** Clicking through the install page in each account left all seven on "All", and one landed on an account nobody meant to include. The App's own token can uninstall an unplanned account (`DELETE /app/installations/{id}`). GitHub's API cannot narrow an "All" install: removing a repository needs a "selected" install and an owner's token. So narrowing is a click in each install's settings.
+- **Ask for the narrow token anyway.** On every run the job asks for a token limited to the one repository with contents read (`repositories` and `permissions` in the access-token request). A wide install then does not widen what the job fetches. GitHub refuses a token for another owner's repository (422), and it refuses a permission the App does not have (422).
+- **Keep git out of the shared folder.** The git metadata lives in the service user's home, and only the work tree sits in the shared folder. The hosts never see `.git`. A read ACL on the top folder of each copy is enough, and the job resets it on every run.
+- **Harden git against the repository it fetches:**
+  - Clear inherited credential helpers. On macOS the Command Line Tools' system config adds the keychain helper.
+  - Take the token from an environment helper, so it never appears in argv.
+  - No hooks, no symlinks, no LFS smudge, no `file://` protocol.
+  - On the stock bash 3.2, a here-string writes a temp file, so point `TMPDIR` at a private folder.
+- **Test as each host user, during a run.** Check which copies it can read, that a write fails, and that the service user's home stays closed. Sample the process list for token values. Use `grep "[g]hs_"`, because a plain `grep ghs_` matches its own command line and reports false hits.
+- **Make freshness visible.** Each copy carries a `.synced-at` file (time and commit), and the run writes a status file the agents can read. After two failed runs in a row the owner gets an alert, at most once a day.
+- **Copy first, open later.** Personal and client repositories can sync from day one while no host can read them. Each is opened when its data checks pass (rule D5.4: the model's training setting, the route's terms, the client's approved tools).
+
 ## Incidents behind the design
 
 | Date | What happened | Source |

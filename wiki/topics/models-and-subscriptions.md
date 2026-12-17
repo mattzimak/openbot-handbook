@@ -106,7 +106,7 @@ Never paste a `claude setup-token` token into OpenBot or any other third-party a
 
 ### Models offered
 
-OpenBot reads the model list from the Agent SDK at run time; its fallback list is Haiku 5.5, Opus 5.5, Fable 5, Opus 5 and Sonnet 5, with effort from low to max (`src/backend/agent/provider-models.ts:251-290`). On Ultra, Fable is capped at half of the weekly limit (https://claude.com/pricing).
+OpenBot reads the model list from the Agent SDK at run time; its fallback list is Haiku 5.5, Opus 5.5, Fable 5, Opus 5 and Sonnet 5, with effort from low to max (`src/backend/agent/provider-models.ts:251-290`). On Ultra, Fable is capped at half of the weekly limit (https://claude.com/pricing). Seen on 0.89.0 with a Claude login in a pool (2026-12-17): Fable 5.2, 5.1 and 5, Opus, Sonnet and Haiku 5.5, Opus and Sonnet 5, Opus 4.8 to 4.6, Sonnet 4.6 and Haiku 4.5. Effort can be Low, Medium, High, Extra high or Max. A sensible split: the strongest model at Max for a rare, high-stakes draft that the owner starts and reviews (a grant due tomorrow), and a lower tier for agents that run every day, because Fable draws hardest on the plan's limit.
 
 ## Codex and ChatGPT plans
 

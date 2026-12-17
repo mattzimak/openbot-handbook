@@ -20,6 +20,7 @@ Supported engines: Codex, Claude Code, Grok CLI, OpenCode, Gemini (Antigravity C
 - Each agent has a persistent folder `~/OpenBot/Agents/<agent-id>`; all agents share `~/OpenBot/Shared` (`README.md:563-567`).
 - An agent has instructions, an avatar, memory, skills, routines and a first-in-first-out queue of work. Agents message each other, send each other files and meet in shared channels (`README.md:22-35`).
 - Built-in tools offered to every engine include `ask_user`, `send_message`, `search_memories`, `remember` and `generate_image` (`docs/architecture/providers.md:8-16`).
+- A Claude agent on 0.89.0 listed WebSearch among its tools but no direct WebFetch. It reads a page through a web-fetch helper agent or OpenBot's own browser tools (`openbot_browser`), so a job that must read a call page or a document works without an added connector (the agent's own tool list, 2026-12-17).
 - Memory is reviewed in the background, and the app suggests skills from past work (`docs/architecture/providers.md:208-365`). An agent can write a skill (`SKILL.md`) into a shared local library (`README.md:389`).
 - Context: the app compacts Codex sessions at 80 % of the window; Claude Code compacts itself (`docs/architecture/providers.md:417-433`).
 - A "Use my Claude Code setup" switch decides whether Claude agents load the owner's global `CLAUDE.md` and rules; the `env` block of `~/.claude/settings.json` is copied either way (`src/backend/claude-client.ts`).
