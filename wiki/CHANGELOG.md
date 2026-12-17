@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-17 - Repositories: what still limits the built-in GitHub connector when an owner picks it (the install choice), and what does not (default branch, App permissions, agent list).
 - 2026-12-17 - Product facts, connected apps: own apps connect as custom HTTP rows with a bearer header; the key's scopes are the control (tested with two own apps).
 - 2026-12-17 - Repositories: the built-in GitHub connector re-checked (App permissions unchanged, still host-wide). Two tiers say where it fits, and GitHub's remote MCP as a custom app row is a read-only, per-agent middle option.
 - 2026-12-17 - Connected apps (MCP): new section on Product facts. The Marketplace, app rows (stdio or http), sign-in from a joined client, several accounts per app, an app reaching every agent by default with an Agents list to limit it, no switch per tool, Google apps on a monthly meter. Best practice 12 now covers apps. Moving from Grok Bot: connectors cannot be exported.

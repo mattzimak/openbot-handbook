@@ -30,6 +30,17 @@ Administration write lets the App edit rulesets, and a ruleset's bypass list can
 
 A middle option: GitHub's remote MCP server added as an ordinary app row ("Add custom", `https://api.githubcopilot.com/mcp/readonly` or the `X-MCP-Readonly` header, with `X-MCP-Toolsets` to narrow it). Unlike the connector, a row can be limited to named agents. Its credential is a fine-grained token per owner that the owner creates, read-only on chosen repositories. The token is the boundary: read-only mode is a filter, not a control (the project's docs). There is no git push and no pull request.
 
+### If the owner picks the built-in connector anyway
+
+An owner may decide that the convenience is worth it on a host that holds only his own material. Tested 2026-12-17 on such a host, before connecting. These are the limits that still hold, and the ones that do not:
+
+- **The install choice is the only hard limit.** The connector acts with a GitHub App user token. GitHub gives such a token only the repositories where the App is installed and the user has access (GitHub Docs, "About user access tokens"). So pick "Only select repositories" on every owner and choose the knowledge repositories only. Install nothing on an account that holds private or client material. An install on "All repositories" hands the host everything that owner has.
+- **Nothing stops a push to the default branch.** On Free, private repositories have no branch protection, so "pull requests only" is an instruction to the agents, not a control. GitHub Team or Pro turns it into a control.
+- **The App's permissions are wider than the job.** Contents, issues and pull requests write are what the job needs. Administration and workflows write come with them and cannot be removed.
+- **Every agent of the host gets it,** the ones that answer other people included. There is no agent list for built-in connectors.
+- **Give each agent the rule in writing:** which repositories, a branch and one pull request per topic with the source of every fact, never the default branch, never settings or `.github/`, and outside text becomes a fact only after the owner confirmed it.
+- **Check after connecting.** Each owner's installations list (`GET /orgs/{org}/installations`) must show the App as "selected", not "all".
+
 ## The options compared
 
 Scores are the wiki's judgement for the case "several agents on one host read private repositories of one personal account and several organizations, and some agents later write a status log".
