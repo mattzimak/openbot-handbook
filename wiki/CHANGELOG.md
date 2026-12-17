@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-17: product facts, connected apps: own apps connect as custom HTTP rows with a bearer header; the key's scopes are the control (tested with two own apps).
 - 2026-12-17 - Repositories: the built-in GitHub connector re-checked (App permissions unchanged, still host-wide). Two tiers say where it fits, and GitHub's remote MCP as a custom app row is a read-only, per-agent middle option.
 - 2026-12-17 - Connected apps (MCP): new section on Product facts. The Marketplace, app rows (stdio or http), sign-in from a joined client, several accounts per app, an app reaching every agent by default with an Agents list to limit it, no switch per tool, Google apps on a monthly meter. Best practice 12 now covers apps. Moving from Grok Bot: connectors cannot be exported.
 - 2026-12-17 - Repositories: the read design is built and tested on two hosts. Installs can land on "All repositories" and the API cannot narrow them, so ask for a one-repository token every run; keep git metadata out of the shared folder; hardening list; test as each host user during a run (`grep "[g]hs_"`); copy first, open per data check. Models: the model and effort list seen on 0.89.0 and a split by task. Product facts: Claude agents have WebSearch, and read pages through a helper agent or OpenBot's browser. Private pages: brain copies live, Grants Writer on Fable 5.2 Max.
