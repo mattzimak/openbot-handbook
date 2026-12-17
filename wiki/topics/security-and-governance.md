@@ -52,6 +52,14 @@ A test on 0.89.0 (2026-12-17, two Claude agents on a Mac host) points the same w
 - Turns that team members send to Claude agents on a host run on the host owner's Claude login (`docs/provider-terms.md:29`). The vendor rates that "High" risk against Anthropic's terms.
 - Any model proxy on the loopback interface without its own authentication is reachable by every agent that has a shell, and so is any key it adds.
 
+## GitHub and repositories
+
+- **The built-in connector** (Marketplace > Apps > GitHub, 0.89.0) installs the GitHub App "OpenBotGit". It asks for contents, pull requests, issues, workflows and administration write, plus read on actions, checks, metadata and statuses. One connection serves the whole host: every agent there gets git credentials through a credential helper, `GH_CONFIG_DIR` and the GitHub MCP proxy. Installation tokens are minted by OpenBot's server (`src/main/github-connector-*.ts`, read 2026-12-17).
+- **Administration write can undo a protected branch.** Updating a ruleset needs that permission, and a ruleset's bypass list can name a GitHub App (GitHub REST and rulesets docs). Use the connector for code repositories where agents are meant to open PRs, with the App's permissions and repositories narrowed; not for repositories agents should only read.
+- **Read-only knowledge repositories** (company notes, a personal brain): one GitHub App you own with contents: read, installed per owner on the chosen repositories. Its private key stays in a separate admin macOS user, which mints a 1-hour token per pull and leaves a read-only copy for the agent user. Workspace only limits writes, not reads, so a key in the agent user's home is readable by every agent there. Deploy keys work as a stopgap: one per repository, no expiry, no PRs. GitHub points long-lived integrations away from personal access tokens.
+- **Agent writes:** the agent writes to its own desk repository. The admin user copies the desk's files without `.git` into its own clone and pushes; it never runs git inside the agent's clone, whose hooks and config the agent controls. A person promotes anything that goes into the trusted notes.
+- **Costs and limits:** protected branches and rulesets on private repositories need GitHub Pro or Team. A key kept out of the agent's user protects the key, not the data: an agent that reads private notes, reads web pages and has network access can still send the notes out.
+
 ## Remote setup over the debugging port
 
 - In first-hand use (version 0.87.0, Electron 45.3.4, macOS 15, checked 2026-12-10) the desktop app started with Electron's `--remote-debugging-port=<port>` accepted the Chrome DevTools protocol on `127.0.0.1`. An administrator working over SSH can then read and click through the first-run screens of another macOS user's OpenBot through an SSH tunnel, without Screen Sharing.
@@ -100,6 +108,7 @@ Vault values hidden in replies (0.86.0); 180-day session expiry and patched `cro
 
 ## Sources
 
-- OpenBot: `SECURITY.md`, `PRIVACY.md`, `docs/provider-terms.md`, code paths as cited, issues and release notes; read 2026-12-09.
+- OpenBot: `SECURITY.md`, `PRIVACY.md`, `docs/provider-terms.md`, code paths as cited, issues and release notes; read 2026-12-09 (GitHub connector code 2026-12-17).
+- GitHub docs on deploy keys, GitHub App installation tokens, personal access tokens, rulesets and plans; read 2026-12-17.
 - Reviews: bitdoze.com (2026-11-27, discloses paid invite links), husham.com (Windows), shaggyrs6 on Substack.
 - Reddit threads linked inline; the full list is on [Sources](../sources.md).
