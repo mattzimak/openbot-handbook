@@ -21,6 +21,15 @@ Marketplace > Apps > GitHub (0.89.0) signs the owner in to the vendor's GitHub A
 
 Administration write lets the App edit rulesets, and a ruleset's bypass list can name a GitHub App (GitHub REST and rulesets docs), so the connector cannot hold a protected branch against its own agents. It suits code repositories where agents are meant to open pull requests; it does not suit repositories agents should only read.
 
+**Re-checked 2026-12-17.** The App's permissions are unchanged: GitHub's public `GET /apps/openbotgit` lists administration, contents, issues, pull requests and workflows write (App last updated 2026-11-05). At commit 056c99f the connector is still host-wide: `#agentConnected()` takes no agent, and the integrations doc lists it among the built-in entries that "have no MCP row, so each agent gets them". The connector makes git and pull requests work with no set-up, but that is its only advantage. Two tiers follow from that:
+
+| Tier | Where the native connector fits | Why |
+|---|---|---|
+| 1 | Code repositories with no Actions or deploy secrets, chosen with "Only select repositories", on a host where every agent takes input only from its owner | The worst case is a damaged repository, which can be restored from a clone |
+| 2 | Knowledge repositories (a company's source of truth), repositories whose Actions hold secrets, client repositories, and any host where one agent answers chat messages from other people | Administration write can delete a repository, make it public or lift its rules. Workflows plus contents write can push a workflow that runs with the repository's secrets. The connector cannot leave out the agent that reads other people's messages |
+
+A middle option: GitHub's remote MCP server added as an ordinary app row ("Add custom", `https://api.githubcopilot.com/mcp/readonly` or the `X-MCP-Readonly` header, with `X-MCP-Toolsets` to narrow it). Unlike the connector, a row can be limited to named agents. Its credential is a fine-grained token per owner that the owner creates, read-only on chosen repositories. The token is the boundary: read-only mode is a filter, not a control (the project's docs). There is no git push and no pull request.
+
 ## The options compared
 
 Scores are the wiki's judgement for the case "several agents on one host read private repositories of one personal account and several organizations, and some agents later write a status log".
