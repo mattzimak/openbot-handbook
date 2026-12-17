@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-17 - Product facts, Servers and hosting: "Publish this server" is per server and was off on a second server, which then shows "signal/host_unavailable" on other devices; renaming needs Save, the owner and an online server. Private setup page: servers renamed "AM OpenBot" and "MZ OpenBot"
 - 2026-12-17 - Private runbook: the second host user on a shared Mac is signed in after a restart by a script over Screen Sharing, because macOS signs in only one user by itself
 - 2026-12-17 - Private runbook: the host user got a second sign-in name (a macOS account alias), so the name matches the host without renaming the account or moving its files
 - 2026-12-15 - Private runbook: automatic sign-in of the host user tested with a real restart, with two macOS traps (the stored sign-in password and the login keychain do not always follow a password change)
