@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-18 - Product facts, connected apps: a custom app's header is stored in plain text in the host database (checked), so its key should be read only unless a write is the job; and a second door to a system needs a rule change in the same step (an agent refused a new app its rule files did not name).
 - 2026-12-17 - Repositories: what still limits the built-in GitHub connector when an owner picks it (the install choice), and what does not (default branch, App permissions, agent list).
 - 2026-12-17 - Product facts, connected apps: own apps connect as custom HTTP rows with a bearer header; the key's scopes are the control (tested with two own apps).
 - 2026-12-17 - Repositories: the built-in GitHub connector re-checked (App permissions unchanged, still host-wide). Two tiers say where it fits, and GitHub's remote MCP as a custom app row is a read-only, per-agent middle option.
