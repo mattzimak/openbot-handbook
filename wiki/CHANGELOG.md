@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-18 - Best practices 28 to 32, new section "Handing work to other systems": an outbox folder and a courier under another operating-system user as the agent's only way out; delivered means the receiver's confirmation for the same key, each try on disk before the request, a returned list stored whole or not at all; the lane's own faults cost an item nothing and one bad input stops only itself; a round of fixes gets its own independent review; measure what a turn can reach (on 0.91.1 "Workspace only" leaves the network open, connected apps default to all agents, and there is an Email page with a per-agent "Send email without asking" switch). From an own lane covered by tests and reviews, not yet run on a host. Private pages: the AM desk lane.
 - 2026-12-18 - Product facts, connected apps: a custom app's header is stored in plain text in the host database (checked), so its key should be read only unless a write is the job; and a second door to a system needs a rule change in the same step (an agent refused a new app its rule files did not name).
 - 2026-12-17 - Repositories: what still limits the built-in GitHub connector when an owner picks it (the install choice), and what does not (default branch, App permissions, agent list).
 - 2026-12-17 - Product facts, connected apps: own apps connect as custom HTTP rows with a bearer header; the key's scopes are the control (tested with two own apps).
