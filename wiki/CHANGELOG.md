@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-21 - Best practices 61 and 62, new section "Judging ideas before they go further": triage after capture is a workflow across the existing bots, started by the person (batch, asked research with a checked output, advisory judgement, one verdict per idea, one question); the verdict lands on the item and the person's hand wins in the receiving app's code (own channel only, never the app's alerts, the person's status change clears the team's claim, converted items untouched).
 - 2026-12-21 - Best practices 57 to 60, new section "Closing the network of one host user": what the Workspace-only sandbox holds (writes, read from the app's code) and how to check an engine is inside it; the app's own sign-ins are files every agent can read, whatever an app's Agents list says; a per-user packet-filter anchor plus a host-name allow-list proxy as the network limit on macOS, and what it leaves open; observe before enforce, with an installer that takes itself back on a failed check (built and tested, not yet installed with root).
 
 - 2026-12-20 - Best practices 54 to 56, new section "Feeding ideas by chat": capture is a skill on the front door with the desktop app as the one master copy (moved once, not mirrored); a key narrow by construction plus the courier's discipline in the tool when no second user can run a courier; the receiving app strips what would make a bot's item look like a call quote, and the tool stamps the calling agent.
