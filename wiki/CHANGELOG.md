@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-28 - Best practice 102: what can be customized in Slack. The picture cannot; for the name the sources differ, both are cited.
 - 2026-12-28 - Best practices 115 to 117, new section "Filling the Dashboard": a script counts and the agent arranges, card commands run outside the agent's limits, and pages with buttons for decisions.
 - 2026-12-28 - Best practice 114, new section "Choosing the primary agent": what the setting does, what it does not do, and which agent to pick. Best practice 110 now has the exact limits of the Slack tool, with sources, and one reading a day instead of every 15 minutes.
 - 2026-12-28 - Best practices 110 to 113, new section "Tracking what a team posts": the Slack tool leaves out thread replies, so the system of record reads the channel; one row per message; matching tried on 90 days of real posts. Repositories and git access: check the GitHub install right after connecting, and never open the connector's files.
