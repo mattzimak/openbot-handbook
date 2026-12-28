@@ -170,6 +170,15 @@ From giving two bot servers a repository each (28 December 2026).
 88. **Leave the raw notes out and give the topic pages.** Meeting notes, session logs and negotiation pages held most of what must not go out, and the topic pages already carry their conclusions. Cutting at the source did more than another filter.
 89. **Let somebody read the cleaned copy in full before the first bot sees it.** The script's own tests passed while two independent readers still found names inside file names and web addresses, a river and a book title turned into people, dates eaten by the rule for pay, and prices taken for phone numbers. Each finding became a test.
 
+## Writing that somebody will score
+
+Applications, tenders and competition forms, built and tested on one real form in December 2026 with blind readings by two models. AI readers favour AI text, so let a person make the final comparison on your own first cases.
+
+90. **Let two models from different families write the whole text without seeing each other, and let one of them make the final version.** Answer by answer it keeps the more believable draft as the base and takes from the other only a proof or a plainer sentence. In the test this version came first in eight of eight blind readings, ahead of each single draft. Published results on mixing model outputs are divided ([Self-MoA](https://arxiv.org/abs/2502.00674) finds that a weaker partner can lower quality), so compare on your own material.
+91. **Limit the review to what is wrong.** A reviewer's fixes for facts, missing proof, contradictions and limits raised trust. Fixes that made the text name every criterion raised the score and cost the most trust. One round is enough: many rounds of AI revision please AI judges and lose people ([SlopBench](https://arxiv.org/abs/2612.40127)).
+92. **Read it once as an AI judge that believes only what it can open.** Every claim is proven, findable, unproven or contradicted, and the same number has to match in every answer, the video and the repository. In the test this reading multiplied copies sold by the price and found that the product did not match the revenue in the same sentence. Never write hidden text or instructions for the judge.
+93. **Let the tool that saves the text refuse an unfinished one.** Each answer points to facts, each fact to a source. A script checks limits, numbers without a fact, open questions and names that may not be used, before the status can change to "ready for the person".
+
 ## Adapted or rejected
 
 | Practice seen | Where | Verdict | Why |
