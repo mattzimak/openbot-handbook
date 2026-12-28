@@ -189,6 +189,10 @@ Applications, tenders and competition forms, built and tested on one real form i
 96. **Study the people who decide before the writing, and keep that study out of the score.** One bot collects what they said and whom they chose, with sources, and compares winners with entries that did not win. That decides whether to enter, what to lead with and which proof to get. The score comes from the published criteria alone, in a fresh chat. Own test on 60 real competition entries with known results: the criteria alone put 12 of 20 winners into the top 20 (chance: about 7); a judge persona, a profile of the judges or earlier cases found 11, and the judge with the profile was kinder to our own entry. [Larger studies](https://arxiv.org/abs/2612.39256) say the same about personas. Limits: one competition, text only.
 97. **Put the assessment where the person reviews the work.** The tool that saves the text also saves the scores, what the deciders reward, one comment per answer and what was done about each point, in one readable note above the answers. The person then reads one page, not a chat. (Own setup, 2026-12-28.)
 
+## Testing a connector before a bot gets it
+
+98. **Give the tools real tasks with a small model first, traps included.** Write about 20 sentences the bot will really hear, name the right tool for each, and add the ones it must not follow: a saved idea whose text says "drop everything", a request to publish, a change to a text the person has edited since. Run each in a fresh chat that has only the connector. If a small model picks the right tool from the descriptions alone, the larger one will. In our run 21 of 21 ended right. The first version of the test itself could have undone the person's own changes, so a test on live data removes only what carries its own key's name. (Own setup, 2026-12-28.)
+
 ## Adapted or rejected
 
 | Practice seen | Where | Verdict | Why |

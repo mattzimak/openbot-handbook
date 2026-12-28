@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-28 - Best practice 98, new section "Testing a connector before a bot gets it": about 20 real tasks with a small model, traps included, and a test on live data that removes only its own rows.
 - 2026-12-28 - Best practices 96 and 97, new section "Knowing who decides": study the deciders before the writing and keep the study out of the score, with an own test on 60 real entries; the assessment is saved next to the text.
 - 2026-12-28 - Best practices 94 and 95, new section "Connecting your own app": one key and one app row per agent, and naming the app in the instructions first.
 - 2026-12-28 - Best practices 90 to 93, new section "Writing that somebody will score": two independent drafts and one final text, a review limited to facts and proof, a reading as an AI judge, and a save that refuses an unfinished text.
