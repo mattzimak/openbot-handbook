@@ -179,6 +179,11 @@ Applications, tenders and competition forms, built and tested on one real form i
 92. **Read it once as an AI judge that believes only what it can open.** Every claim is proven, findable, unproven or contradicted, and the same number has to match in every answer, the video and the repository. In the test this reading multiplied copies sold by the price and found that the product did not match the revenue in the same sentence. Never write hidden text or instructions for the judge.
 93. **Let the tool that saves the text refuse an unfinished one.** Each answer points to facts, each fact to a source. A script checks limits, numbers without a fact, open questions and names that may not be used, before the status can change to "ready for the person".
 
+## Connecting your own app
+
+94. **Give each agent its own key and its own app row.** A shared key cannot say which agent made a call, and it cannot be cut for one of them. One custom app per agent, named after it and limited to it on the app's page, keeps the server's log readable and the tool lists short: each key lists only the tools of that agent's job. A new custom app reaches every agent until it is limited, so the limit comes right after adding it. This separates names and tools, not agents: they share one macOS user, and the header is stored in plain text in OpenBot's database, so an agent that must not reach another's key needs its own macOS user. (Own setup, 2026-12-28.)
+95. **Name the app in the agent's instructions before the app exists.** An agent refuses an app its rules do not mention. The paragraph says what each tool is for, what goes elsewhere, and to skip the app while it is not there, so the order of the two steps does not matter. A running chat keeps its old instructions; test from a new thread. (Own setup, 2026-12-18 and 2026-12-28.)
+
 ## Adapted or rejected
 
 | Practice seen | Where | Verdict | Why |

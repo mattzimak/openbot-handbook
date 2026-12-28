@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-28 - Best practices 94 and 95, new section "Connecting your own app": one key and one app row per agent, and naming the app in the instructions first.
 - 2026-12-28 - Best practices 90 to 93, new section "Writing that somebody will score": two independent drafts and one final text, a review limited to facts and proof, a reading as an AI judge, and a save that refuses an unfinished text.
 - 2026-12-28 - Best practices 87 to 89, section "Sharing context between bots and coding sessions": a script makes the bots' copy of the wikis, raw notes stay out, and an independent reader goes through the copy before the first bot sees it.
 - 2026-12-28 - Best practices 84 to 86, new section "Sharing context between bots and coding sessions", and "Built and tested (2026-12-28)" in repositories and git access: one private repository per server without a credential on the host, a file for what a brief is missing, and handovers with an order of precedence.
