@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-28 - Best practices 110 to 113, new section "Tracking what a team posts": the Slack tool leaves out thread replies, so the system of record reads the channel; one row per message; matching tried on 90 days of real posts. Repositories and git access: check the GitHub install right after connecting, and never open the connector's files.
 - 2026-12-28 - Best practices 105 to 109, new section "Several clients, several companies": client first and then stream in the repository and in the app's nested folders, own companies sorted by kind of work, one status page per stream that the bots read first, how to move a folder a copy job depends on, and checking an embargo list on the way in too.
 - 2026-12-28 - Best practices 99 to 104, new section "Reporting into a team's Slack": code writes the report and the agent carries it, questions answered from a fixed menu, one channel per company, what the Slack connection cannot do, a wording that made an agent pause its own routine, and how far an agent may read a website.
 - 2026-12-28 - Best practice 98, new section "Testing a connector before a bot gets it": about 20 real tasks with a small model, traps included, and a test on live data that removes only its own rows.
