@@ -184,6 +184,11 @@ Applications, tenders and competition forms, built and tested on one real form i
 94. **Give each agent its own key and its own app row.** A shared key cannot say which agent made a call, and it cannot be cut for one of them. One custom app per agent, named after it and limited to it on the app's page, keeps the server's log readable and the tool lists short: each key lists only the tools of that agent's job. A new custom app reaches every agent until it is limited, so the limit comes right after adding it. This separates names and tools, not agents: they share one macOS user, and the header is stored in plain text in OpenBot's database, so an agent that must not reach another's key needs its own macOS user. (Own setup, 2026-12-28.)
 95. **Name the app in the agent's instructions before the app exists.** An agent refuses an app its rules do not mention. The paragraph says what each tool is for, what goes elsewhere, and to skip the app while it is not there, so the order of the two steps does not matter. A running chat keeps its old instructions; test from a new thread. (Own setup, 2026-12-18 and 2026-12-28.)
 
+## Knowing who decides
+
+96. **Study the people who decide before the writing, and keep that study out of the score.** One bot collects what they said and whom they chose, with sources, and compares winners with entries that did not win. That decides whether to enter, what to lead with and which proof to get. The score comes from the published criteria alone, in a fresh chat. Own test on 60 real competition entries with known results: the criteria alone put 12 of 20 winners into the top 20 (chance: about 7); a judge persona, a profile of the judges or earlier cases found 11, and the judge with the profile was kinder to our own entry. [Larger studies](https://arxiv.org/abs/2612.39256) say the same about personas. Limits: one competition, text only.
+97. **Put the assessment where the person reviews the work.** The tool that saves the text also saves the scores, what the deciders reward, one comment per answer and what was done about each point, in one readable note above the answers. The person then reads one page, not a chat. (Own setup, 2026-12-28.)
+
 ## Adapted or rejected
 
 | Practice seen | Where | Verdict | Why |
