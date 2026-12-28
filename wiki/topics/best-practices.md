@@ -153,6 +153,12 @@ A team of bots needs one place where a person sees what each of them works on, w
 81. **The carrier reads files the bots own, so one odd file may cost one bot one run and nothing else.** A list where a text was expected stopped the reports of all bots for good. Every bot's files are now read inside their own guard, each bot gets its own call to the board, a bot whose reports the board refuses waits alone, and only two failures in a row mean that the board is down. Files are opened without following a link at any level and only when they have a single name. The second lane then ran the same check on its own carrier, which read odd files well, and still found two faults that stopped all bots: one row the board refused, and an unforeseen error with one bot. So each row has a guard too, and whatever is counted, copied or written into a page comes after the board has accepted the change; a row that fails is then simply carried again, with nothing doubled. [Source: same setup, second review; Matt's setup, 22. 12. 2026]
 82. **Before bots write on a shared board, list everything else that reads it.** A nightly job that turns notes into proposals for the person would have read some 150 new rows and notes of the bots the next morning and proposed work for them. It now skips their rows and sees only the person's own steps. The same look belongs to exports, weekly reports and search. And the cap on what waits for the person counts per bot: one bot with five streams must not stop all the others. [Source: same setup]
 
+## Keeping a host reachable
+
+From an outage of a home host after a move (22 to 28 December 2026).
+
+83. **"Host unavailable" is read from the network upwards.** The app shows the same code when the computer has no network, when the host's macOS user is not signed in, and when publishing is off. The order that finds it fastest: network link, address, internet, signed-in user, app, publish switch. A cable between the two Macs gives a way in when the network is the fault. A host that may move gets an automatic address, not a fixed one: here the host had joined the new Wi-Fi and was still offline because it kept its old address. One macOS user signs in by itself after a restart, so a second host user on the same Mac needs its own sign-in each time.
+
 ## Adapted or rejected
 
 | Practice seen | Where | Verdict | Why |
