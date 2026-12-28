@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-28 - Best practices 99 to 104, new section "Reporting into a team's Slack": code writes the report and the agent carries it, questions answered from a fixed menu, one channel per company, what the Slack connection cannot do, a wording that made an agent pause its own routine, and how far an agent may read a website.
 - 2026-12-28 - Best practice 98, new section "Testing a connector before a bot gets it": about 20 real tasks with a small model, traps included, and a test on live data that removes only its own rows.
 - 2026-12-28 - Best practices 96 and 97, new section "Knowing who decides": study the deciders before the writing and keep the study out of the score, with an own test on 60 real entries; the assessment is saved next to the text.
 - 2026-12-28 - Best practices 94 and 95, new section "Connecting your own app": one key and one app row per agent, and naming the app in the instructions first.
