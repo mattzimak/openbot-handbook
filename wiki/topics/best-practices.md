@@ -202,6 +202,15 @@ Applications, tenders and competition forms, built and tested on one real form i
 103. **"Do one task, then stop" can switch the routine off.** An agent read that line as an order to pause its own routine, and the next runs never came. Write "one task per run, the next run takes the next one, never pause or change a routine", and let a check outside the host look for missing runs. (Own setup, 2026-12-22, found 2026-12-28.)
 104. **Say how far an agent may read a website.** Asked for a form's questions, an agent read the page's own code and called the addresses behind it. All of them were public, but the data held scoring settings the page does not show. The rule now: only what the public page itself loads for a visitor without a login, and settings that are not shown are neither used nor passed on. (Own setup, 2026-12-28.)
 
+## Several clients, several companies
+
+From giving a client's desks a place of their own before the second client arrives (28 December 2026).
+
+105. **Client first, then stream, in the same shape everywhere.** The repository has one folder per client, with the streams inside, and the app's sidebar has one folder with the client's name and the companies as folders inside it (folders can be nested, seen on 0.96.9: right-click, "New folder inside", and "Move to" on a bot or a folder). An empty form for the next client lies next to the first one, with the steps for adding a client. This is order for people and scripts. It is not a wall: that is still one server and one operating-system user per client (rules 4 and 6). (Own setup, 2026-12-28.)
+106. **Your own companies are sorted the other way round.** Bots that do one kind of work for all of your companies stay at the top, and each company gets a page with what is only true for it. A bot per company would repeat the same instructions four times. Split when the companies' material must not meet. (Own setup, 2026-12-28.)
+107. **One page per stream says where it stands, and the bot reads it first.** Done, waits on whom, next step, decided, open, each with a date. It lives in the company's own knowledge base, a session updates it before it ends, and the bots get a cleaned copy. "Drafted", "sent" and "answered" are three different words on it. Before this the status sat in seventeen chat sessions, and going on meant finding the right one. (Own setup, 2026-12-28; whether the desks use the page is not measured yet.)
+108. **When you move a folder that a job copies from, stop the job first and teach it to stop by itself.** A copy job that finds an empty place can take it for "everything was deleted". Ours now ends with a notice when the folder or the repository is missing, and a test holds that. Moving the files kept their history, but every script that found its neighbours by counting folders upwards had to be corrected. (Own setup, 2026-12-28.)
+
 ## Adapted or rejected
 
 | Practice seen | Where | Verdict | Why |
