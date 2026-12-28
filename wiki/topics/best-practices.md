@@ -224,6 +224,12 @@ From giving a client's desks a place of their own before the second client arriv
 
 114. **Make the bot you talk to about your day the primary agent, never the one that reads other people's messages.** The setting sits in Settings > Proactivity and is optional, one agent per server. The primary agent looks through its own chats with you and a mailbox if you assign one, suggests next steps, warns when dates clash, and sees the open follow-ups of all your agents. It routes no work and does not decide who answers in Slack. Suggestions stay in a list until "Send me suggestions" is on. The checks run on that agent's model and have no spending limit by default, so on a plan login they use the plan. We chose the front door for the day and left the mailbox empty. (Own setup, 2026-12-28; [docs/architecture/agents.md](https://github.com/openbot-hub/openbot/blob/main/docs/architecture/agents.md#personal-follow-ups), [PRIVACY.md](https://github.com/openbot-hub/openbot/blob/main/PRIVACY.md).)
 
+## Filling the Dashboard
+
+115. **A script counts, the agent arranges.** OpenBot's Dashboard has cards (a number, a chart, a short text) and pages (a report with buttons). A card must have a command that prints its content, and OpenBot runs that command by itself with no model. So we wrote one small script with fixed card names that reads the files the agents already produce. The agent chooses and places the cards, and no number on them was written by a model. Missing data is an error on the card, never a zero. (Own setup, 2026-12-28; [the tool](https://github.com/openbot-hub/openbot/blob/main/src/backend/agent/dashboard-tools.ts).)
+116. **A card's command is not held by the agent's limits, so watch it from outside.** An agent on Workspace only can still save a command that runs every few minutes as your user. Only agents that never read strangers' text get the skill, two command shapes are allowed, and a check on another computer reports any other. (Own setup, 2026-12-28.)
+117. **Use a page for decisions.** Each item ends with buttons, for example Skip and Start, and the choices arrive in the agent's chat as your message. Say in the skill what each button allows and nothing more, and let the agent never publish: a published page is open to anyone with the link. A task that comes in over the MCP server cannot use the Dashboard; ask in the agent's own chat or give it a routine. (Own setup, 2026-12-28; not yet tried with a real choice.)
+
 ## Adapted or rejected
 
 | Practice seen | Where | Verdict | Why |
