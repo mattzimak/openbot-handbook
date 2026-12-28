@@ -159,6 +159,14 @@ From an outage of a home host after a move (22 to 28 December 2026).
 
 83. **"Host unavailable" is read from the network upwards.** The app shows the same code when the computer has no network, when the host's macOS user is not signed in, and when publishing is off. The order that finds it fastest: network link, address, internet, signed-in user, app, publish switch. A cable between the two Macs gives a way in when the network is the fault. A host that may move gets an automatic address, not a fixed one: here the host had joined the new Wi-Fi and was still offline because it kept its old address. One macOS user signs in by itself after a restart, so a second host user on the same Mac needs its own sign-in each time.
 
+## Sharing context between bots and coding sessions
+
+From giving two bot servers a repository each (28 December 2026).
+
+84. **Bots, coding sessions and the person share context through one private repository per server, and each writes in its own place.** Sessions write the briefs and the research. Bots write their desk folder, which is copied up and never edited there. Approved facts live in the company's own knowledge base, and only a person or a session puts them there. The bots have no access to the repository; they see a checked, read-only copy. [Details: repositories-and-git-access.md]
+85. **Give bots one file for what their brief is missing.** One line with the date, the fact and where it comes from. The person's corrections in the chat otherwise stay in one bot's memory. The line changes nothing until a session has put it into the brief, so an odd text from outside cannot rewrite the bot's own rules.
+86. **A handover to a bot is a dated file with an order of precedence.** The newest handover wins over older research, and terms come only from the brief. Without that order a bot has two files that disagree and picks one.
+
 ## Adapted or rejected
 
 | Practice seen | Where | Verdict | Why |

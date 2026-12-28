@@ -85,6 +85,23 @@ The read design above runs on a Mac mini with two OpenBot hosts and seven reposi
 - **Make freshness visible.** Each copy carries a `.synced-at` file (time and commit), and the run writes a status file the agents can read. After two failed runs in a row the owner gets an alert, at most once a day.
 - **Copy first, open later.** Personal and client repositories can sync from day one while no host can read them. Each is opened when its data checks pass (rule D5.4: the model's training setting, the route's terms, the client's approved tools).
 
+## Built and tested (2026-12-28): one repository per host, no credential on it
+
+The write path of the recommendation (a second GitHub App held by the service user) was not needed. A second computer that already reaches both the host and GitHub does the copying, which is the row "No credential on the host" in the table. Two hosts, two repositories, both in use the same day.
+
+| Direction | What moves | Guard |
+|---|---|---|
+| Up, one way | The desks' text files into one folder of the repository that nobody edits | A file that names a person or carries a private address is held back, a secret scan reads the copy before it lands, an empty or halved copy is not a deletion |
+| Down | Changed briefs, research and skills into the host's read-only folder | The same tests and checks as a copy by hand, after ten minutes without a save. Rules and tools never go on their own |
+| Session edits | Commit and push at the end of a session | A secret scan |
+
+- **One repository per host, not one for all bots.** Read access covers a whole repository, so a joint one would show one client's material to every other bot.
+- **Make the folder that already holds the rules the repository, in place.** Timers and scripts keep their paths.
+- **Decide what stays out before the first commit,** because git keeps it for good: lists of people, the answer key of a blind test the bots take, raw feeds with other people's addresses.
+- **Ask on every run whether the repository is still private,** also when there is nothing to push.
+- **Look for every tool that reads the folder.** Bot files now lie on a computer where other scripts run. Here the script that publishes this wiki walked through all folders below it and would have taken a bot's file that carried its "public" mark. It now skips every folder that is a repository of its own.
+- **The cost:** nothing moves while the copying computer sleeps. The bots keep working on what they have.
+
 ## Incidents behind the design
 
 | Date | What happened | Source |
