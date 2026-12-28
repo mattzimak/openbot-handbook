@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-28 - Best practices 87 to 89, section "Sharing context between bots and coding sessions": a script makes the bots' copy of the wikis, raw notes stay out, and an independent reader goes through the copy before the first bot sees it.
 - 2026-12-28 - Best practices 84 to 86, new section "Sharing context between bots and coding sessions", and "Built and tested (2026-12-28)" in repositories and git access: one private repository per server without a credential on the host, a file for what a brief is missing, and handovers with an order of precedence.
 - 2026-12-28 - Best practice 83, new section "Keeping a host reachable": the order in which to read "host unavailable", an automatic address for a host that moves, and one sign-in per extra host user after a restart.
 - 2026-12-22 - Best practice 81 extended: a guard per row as well as per bot, and side effects only after the board has accepted the change (found by running the same check on a second carrier).
