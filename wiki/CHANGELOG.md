@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2026-12-29 - Best practice 119: the bot to start with carries the client's name and stands first in the client's folder; no title, because it cuts the name short.
 - 2026-12-29 - Best practice 93: a save replaces the old draft and keeps it in the history.
 - 2026-12-28 - Best practice 118: a page is checked for names in code before it is saved; the first page an agent wrote showed why. Best practice 117: pages are live.
 - 2026-12-28 - Best practice 102: what can be customized in Slack. The picture cannot; for the name the sources differ, both are cited.
