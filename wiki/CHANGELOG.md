@@ -7,6 +7,7 @@ review_by: 2027-06-09
 
 One line per change, newest on top.
 
+- 2027-01-02 - Models: an image model on Azure sits next to the chat models; agents reach it with a script and the resource's second key.
 - 2027-01-01 - Best practice 83: after an outage routines run once for the day, system jobs are not made up, and one small task per model provider proves the logins.
 - 2026-12-29 - Best practices 120 to 122: files reach a bot through a list with one row per file, every open task is tried from what the bot can read, and every bot is asked where its pages contradict its instructions.
 - 2026-12-29 - Best practice 119: the bot to start with carries the client's name and stands first in the client's folder; no title, because it cuts the name short.
